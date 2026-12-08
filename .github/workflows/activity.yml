@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: redraw-year
+  cancel-in-progress: false
+
 jobs:
   activity:
     runs-on: ubuntu-latest
@@ -16,18 +20,21 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Font tools (embed only the letters each picture uses)
+        run: pip install --quiet fonttools brotli
       - name: Test
         run: node --test
       - name: Draw from both accounts
-        run: node src/build.mjs --live --only activity
+        run: node src/build.mjs --live --only activity,activity-m
         env:
           GITHUB_TOKEN: ${{ secrets.ACTIVITY_TOKEN || secrets.GITHUB_TOKEN }}
           WORK_LOGIN: ${{ vars.WORK_LOGIN }}
-      - name: Commit when the picture changed
+      - name: Commit when the picture or its sentence changed
         run: |
-          if git diff --quiet -- assets; then echo "No change today"; exit 0; fi
+          if git diff --quiet -- assets README.md; then echo "No change today"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets
+          git add assets README.md
           git commit -m "Redraw the year of work"
+          git pull --rebase --quiet
           git push

@@ -9,7 +9,7 @@
 
 I build whole products, from the database to the screen, and I put the rules into the system itself, where no one has to remember them. I work from Lahore (UTC+5) with teams in any time zone.
 
-Most of my work is for clients, so the code is private. Below is what I’ve built and why. The full case studies, with diagrams, are on [zamankhan.dev](https://zamankhan.dev).
+Most of my work is for clients, so the code is private. Below is what I’ve built and why; the full case studies are on [zamankhan.dev](https://zamankhan.dev). To talk about a project, [book a 15-minute call](https://cal.com/zaman-khan/intro).
 
 ## Open source
 
@@ -18,7 +18,7 @@ Most of my work is for clients, so the code is private. Below is what I’ve bui
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/seo-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/seo-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/seo-m-dark.svg">
-  <img alt="SEO Supervisor in a coding agent: /seo-audit checks a sample site of 1,240 pages, the score lands on 49, Poor, the agent fixes the home page hidden from Google (59), and after the owner's yes the near-identical town pages are fixed too: 86, Good." src="assets/seo-m-light.svg" width="100%">
+  <img alt="SEO Supervisor in a coding agent: /seo-audit checks a sample site of 1,240 pages, the score lands on 49, Poor, the agent fixes the home page hidden from Google (59), and after the owner's yes the near-identical town pages are fixed too: 86, Good." src="assets/seo-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -39,7 +39,7 @@ Then run `/seo-audit` in Claude Code, Cursor, Codex or one of 18 other agents. S
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-delivery-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/work-delivery-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-delivery-m-dark.svg">
-  <img alt="A rider taps Mark delivered; the example order's £12.40 splits into £9.30 for the rider and £3.10 for the platform, adds up to the penny, and the rider's day total rises by exactly £9.30." src="assets/work-delivery-m-light.svg" width="100%">
+  <img alt="A rider taps Mark delivered; the example order's £12.40 splits into £9.30 for the rider and £3.10 for the platform, adds up to the penny, and the rider's day total rises by exactly £9.30." src="assets/work-delivery-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -51,7 +51,7 @@ Five apps move money and share one database, so I put the rules in the database 
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-trade-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/work-trade-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-trade-m-dark.svg">
-  <img alt="With no signal, a contractor adds three jobs, each saved on the phone. When the signal returns each job ticks across and the office sees 3 new jobs. Nothing lost." src="assets/work-trade-m-light.svg" width="100%">
+  <img alt="With no signal, a contractor adds three jobs, each saved on the phone. When the signal returns each job ticks across and the office sees 3 new jobs. Nothing lost." src="assets/work-trade-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -63,7 +63,7 @@ Google now shows it over a million times a month. Its free CRM runs in the brows
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-ai-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/work-ai-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-ai-m-dark.svg">
-  <img alt="Before, every Save made the AI rewrite the page. Now Save just saves; one press of Write draft with AI runs once through research, writing and a second AI check, and the draft waits for an editor." src="assets/work-ai-m-light.svg" width="100%">
+  <img alt="Before, every Save made the AI rewrite the page. Now Save just saves; one press of Write draft with AI runs once through research, writing and a second AI check, and the draft waits for an editor." src="assets/work-ai-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -75,7 +75,7 @@ AI rewrote a case study every time an editor saved, and editors save constantly.
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-schools-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/work-schools-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-schools-m-dark.svg">
-  <img alt="Head office's March list fills as schools send all 8 reports, then narrows to the 12 not reported yet, and one gets a reminder." src="assets/work-schools-m-light.svg" width="100%">
+  <img alt="Head office's March list fills as schools send all 8 reports, then narrows to the 12 not reported yet, and one gets a reminder." src="assets/work-schools-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -87,7 +87,7 @@ I led the team of three and took the requirements straight from the Fund’s dir
   <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-towing-dark.svg">
   <source media="(min-width: 701px)" srcset="assets/work-towing-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="assets/work-towing-m-dark.svg">
-  <img alt="Town pages go live week by week, Google keeps indexing them, and a call comes in: found you on Google, towing in Hillcrest." src="assets/work-towing-m-light.svg" width="100%">
+  <img alt="Town pages go live week by week, Google keeps indexing them, and a call comes in: found you on Google, towing in Hillcrest." src="assets/work-towing-m-light.svg" width="100%" loading="lazy">
 </picture>
 </a>
 
@@ -96,20 +96,25 @@ The company needed a page for every service in every town it covers. I didn’t 
 
 ## A year of work
 
+<a href="https://github.com/m-zaman-khan/m-zaman-khan/blob/main/src/render/activity.mjs">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
-  <img alt="A year of GitHub activity across his personal and work accounts, redrawn every day: contributions, active days, longest run and busiest month, over a skyline of 53 weeks." src="assets/activity-light.svg" width="100%">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/activity-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-m-dark.svg">
+  <img alt="A year of GitHub activity as 53 weekly columns, each split into the work account at the base and the personal account on top, with the busiest month, the longest run and this week marked." src="assets/activity-m-light.svg" width="100%" loading="lazy">
 </picture>
+</a>
+
+<!--YEAR:START-->
+More than half of this year’s GitHub activity is on my work account. Active on 224 days, longest run 19 days, busiest in November.
+<!--YEAR:END-->
 
 ## Stack
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
-  <img alt="Stack: TypeScript, React, Next.js, Tailwind CSS, React Native, Expo, Node.js, FastAPI, Ruby on Rails, PostgreSQL, Supabase, Prisma, Strapi, Sanity, OpenAI, Anthropic, Docker, Vercel, GitHub Actions." src="assets/stack-light.svg" width="100%">
-</picture>
+TypeScript, React, Next.js, Tailwind CSS, React Native, Expo, Node.js, FastAPI, Ruby on Rails, PostgreSQL, Supabase, Prisma, Strapi, Sanity, the OpenAI and Anthropic APIs, Docker, GitHub Actions and Vercel.
 
 ## Contact
 
 Read the case studies on [zamankhan.dev](https://zamankhan.dev), find me on [LinkedIn](https://www.linkedin.com/in/mzamankhan), or [book a 15-minute call](https://cal.com/zaman-khan/intro).
 
-<sub>Every picture here is drawn by [this repo](src/), in plain SVG with no outside services. The year of work redraws itself every day from both of my GitHub accounts.</sub>
+<sub>Every picture here is drawn by [this repo](src/), in plain SVG with no outside services. The year of work, and the sentence under it, redraw themselves every day from both of my GitHub accounts.</sub>

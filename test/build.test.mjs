@@ -26,7 +26,7 @@ test("null user is a failure, named by account, never by login", async () => {
 test("every real image builds, and dark files carry only dark colours", async () => {
   const { THEMES } = await import("../src/theme.mjs");
   const outDir = mkdtempSync(join(tmpdir(), "readme-"));
-  const files = await build({ live: false, outDir });
+  const files = await build({ live: false, outDir, readme: join(outDir, "no-readme.md") });
   assert.equal(files.length, 32);
   const lightOnly = Object.values(THEMES.light).filter(c => !Object.values(THEMES.dark).includes(c));
   for (const f of files.filter(f => f.endsWith("-dark.svg"))) {

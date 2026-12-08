@@ -10,6 +10,7 @@ import { checkSvg } from "./svg.mjs";
 import { combine, yearSentence } from "./activity.mjs";
 import { fetchCalendar } from "./fetch-calendars.mjs";
 import { RENDERERS } from "./renderers.mjs";
+import { embedFonts } from "./fonts.mjs";
 
 const ROOT = fileURLToPath(new URL("..", import.meta.url));
 const FIXTURE = join(ROOT, "test", "fixtures", "calendars-2026-12-08.json");
@@ -24,15 +25,15 @@ export async function build({ only, live = false, fixture = FIXTURE, outDir = jo
     const fx = JSON.parse(readFileSync(fixture, "utf8"));
     days = combine(fx.personal, fx.work);
   }
-  const files = [];
+  const drawn = [];
   for (const name of names) {
     if (!renderers[name]) throw new Error(`No image called ${name}`);
-    for (const theme of ["light", "dark"]) {
-      const file = `${name}-${theme}.svg`, svg = renderers[name](THEMES[theme], { days, theme });
-      const problems = checkSvg(svg);
-      if (problems.length) throw new Error(`${file}: ${problems.join(", ")}`);
-      files.push([file, svg]);
-    }
+    for (const theme of ["light", "dark"]) drawn.push([`${name}-${theme}.svg`, renderers[name](THEMES[theme], { days, theme })]);
+  }
+  const files = embedFonts(drawn);
+  for (const [file, svg] of files) {
+    const problems = checkSvg(svg);
+    if (problems.length) throw new Error(`${file}: ${problems.join(", ")}`);
   }
   mkdirSync(outDir, { recursive: true });
   for (const [file, svg] of files) writeFileSync(join(outDir, file), svg);

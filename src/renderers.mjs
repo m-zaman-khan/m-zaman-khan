@@ -2,12 +2,12 @@
 import { renderHeader } from "./render/header.mjs";
 import { renderActivity } from "./render/activity.mjs";
 import { CARDS } from "./render/cards.mjs";
-import { renderStack } from "./render/stack.mjs";
 
 export const RENDERERS = {
   header: t => renderHeader(t, "wide"),
   "header-m": t => renderHeader(t, "narrow"),
-  activity: (t, ctx) => renderActivity(t, ctx.days),
+  activity: (t, ctx) => renderActivity(t, ctx.days, "wide"),
+  "activity-m": (t, ctx) => renderActivity(t, ctx.days, "narrow"),
   seo: t => CARDS.seo(t, "wide"),
   "seo-m": t => CARDS.seo(t, "narrow"),
   "work-delivery": t => CARDS.delivery(t, "wide"),
@@ -20,5 +20,4 @@ export const RENDERERS = {
   "work-schools-m": t => CARDS.schools(t, "narrow"),
   "work-towing": t => CARDS.towing(t, "wide"),
   "work-towing-m": t => CARDS.towing(t, "narrow"),
-  stack: t => renderStack(t),
 };

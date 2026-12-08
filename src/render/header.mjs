@@ -14,17 +14,15 @@ const LAYOUT = {
 const T = (cls, x, y, str, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(str)}</text>`;
 const tick = (x, y) => `<polyline class="tk" points="${x},${y} ${x + 6},${y + 6} ${x + 17},${y - 7}"/>`;
 
-/** Tile k is lit while phrase k is typed, and flips from its before to its after state a second in. */
+/** Tile k lights when phrase k is typed and stays lit; it flips from its before to its after state a second in.
+ * The whole sequence plays once and holds its last frame. */
 function tileCss(k) {
   const a = 4 * k, on = "opacity:1", dim = "opacity:.42";
-  const lit = k === 0 ? [[0, dim], [0.1, dim, EASE.out], [0.5, on], [3.8, on, EASE.out], [4.2, dim], [LOOP, dim]]
-    : [[0, dim], [a - 0.2, dim, EASE.out], [a + 0.2, on], [a + 3.8, on, EASE.out], [Math.min(a + 4.2, LOOP), dim], [LOOP, dim]];
-  const hl = lit.map(([t, css, e]) => [t, css === on ? "opacity:1" : "opacity:0", e]);
-  const flip = (show, hide) => k === 0
-    ? [[0, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]]
-    : [[0, show], [a, show, EASE.out], [a + 0.15, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]];
-  return track(`tile${k}`, LOOP, lit, on) + track(`hl${k}`, LOOP, hl, "opacity:0") +
-    track(`af${k}`, LOOP, flip("opacity:1", "opacity:0"), "opacity:1") + track(`bf${k}`, LOOP, flip("opacity:0", "opacity:1"), "opacity:0");
+  const lit = [[0, dim], [Math.max(a - 0.2, 0.01), dim, EASE.out], [a + 0.3, on], [LOOP, on]];
+  const hl = [[0, "opacity:0"], [Math.max(a - 0.2, 0.01), "opacity:0", EASE.out], [a + 0.3, "opacity:1"], [a + 3.8, "opacity:1", EASE.out], [Math.min(a + 4.2, LOOP), "opacity:0"], [LOOP, "opacity:0"]];
+  const flip = (show, hide) => [[0, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]];
+  return track(`tile${k}`, LOOP, lit, on, 1) + track(`hl${k}`, LOOP, hl, "opacity:0", 1) +
+    track(`af${k}`, LOOP, flip("opacity:1", "opacity:0"), "opacity:1", 1) + track(`bf${k}`, LOOP, flip("opacity:0", "opacity:1"), "opacity:0", 1);
 }
 
 function tiles(t, { X, TW, TY }) {
@@ -48,25 +46,26 @@ export function renderHeader(t, v = "wide") {
   const Lo = LAYOUT[v], { W, H } = Lo, BAND = 32; // a clear band under the card, before the intro text
   const typeIn = RECENT.map((_, i) => {
     const a = (i / RECENT.length) * 100, b = a + 100 / RECENT.length;
-    const on = a + 1, typed = a + 8, hold = b - 4;
-    return `@keyframes r${i}{0%,${on.toFixed(1)}%{clip-path:inset(0 100% 0 0);opacity:1}${typed.toFixed(1)}%,${hold.toFixed(1)}%{clip-path:inset(0 0 0 0);opacity:1}${(hold + 2).toFixed(1)}%,100%{clip-path:inset(0 0 0 0);opacity:0}}` +
-      `.r${i}{animation:r${i} ${RECENT.length * 4}s steps(28,end) infinite both}`;
+    const on = a + 1, typed = a + 8, hold = b - 4, last = i === RECENT.length - 1;
+    // typed once in turn; the last phrase stays
+    return `@keyframes r${i}{0%,${on.toFixed(1)}%{clip-path:inset(0 100% 0 0);opacity:1}${typed.toFixed(1)}%${last ? "" : `,${hold.toFixed(1)}%`}{clip-path:inset(0 0 0 0);opacity:1}` +
+      (last ? `100%{clip-path:inset(0 0 0 0);opacity:1}}` : `${(hold + 2).toFixed(1)}%,100%{clip-path:inset(0 0 0 0);opacity:0}}`) +
+      `.r${i}{animation:r${i} ${RECENT.length * 4}s steps(28,end) 1 both}`;
   }).join("");
   const css = fontFaces(["display", "body"]) +
     `.bg{fill:${t.bg}}.name{font:800 ${Lo.name}px/1 ${FAMILY.display};fill:${t.ink};letter-spacing:-2.6px}` +
     `.role{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.inkDim}}.lead{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.ink}}` +
-    `.rec{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r0{opacity:1}` +
+    `.rec{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r2{opacity:1}` +
     `.mark rect{fill:${t.ink}}.mark path{fill:${t.bg}}.mark circle{fill:${t.blue}}` +
     `.tile{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.tlh{fill:none;stroke:${t.blue};stroke-width:2.5}` +
-    `.tt{font:400 27px ${FAMILY.body};fill:${t.ink}}.ts{font:400 25px ${FAMILY.body};fill:${t.inkFaint}}.tn{font:800 46px ${FAMILY.display};letter-spacing:-1px}` +
+    `.tt{font:400 27px ${FAMILY.body};fill:${t.ink}}.ts{font:400 26px ${FAMILY.body};fill:${t.inkFaint}}.tn{font:800 46px ${FAMILY.display};letter-spacing:-1px}` +
     `.ok{fill:${t.ok}}.warn{fill:${t.warn}}.tk{fill:none;stroke:${t.ok};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}` +
     `.bars rect{fill:${t.line2}}.bars.on rect{fill:${t.ok}}.ndl{stroke:${t.ink};stroke-width:3.5;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 50%}` +
     `[class^="tile"],[class^="af"],[class^="bf"]{transform-box:fill-box}` +
     [0, 1, 2].map(tileCss).join("") +
-    // the SEO tile's needle: resets to 49 as its turn starts, then springs to 86 with the flip
-    track("ndl", LOOP, [[0, "transform:rotate(154.8deg)"], [8.0, "transform:rotate(154.8deg)", EASE.out], [8.15, "transform:rotate(88.2deg)"],
-      [9.0, "transform:rotate(88.2deg)", EASE.spring], [9.0 + SPRING_S, "transform:rotate(154.8deg)"], [LOOP, "transform:rotate(154.8deg)"]], "transform:rotate(154.8deg)") +
-    typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r0{opacity:1;clip-path:none}}`;
+    // the SEO tile's needle: waits at 49, then springs to 86 with the flip
+    track("ndl", LOOP, [[0, "transform:rotate(88.2deg)"], [9.0, "transform:rotate(88.2deg)", EASE.spring], [9.0 + SPRING_S, "transform:rotate(154.8deg)"], [LOOP, "transform:rotate(154.8deg)"]], "transform:rotate(154.8deg)", 1) +
+    typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r2{opacity:1;clip-path:none}}`;
 
   const body = `<rect class="bg" width="${W}" height="${H}" rx="24"/>` +
     `<g class="mark" transform="translate(${Lo.mark.join(" ")})"><rect width="44" height="44" rx="6"/><path transform="translate(5.5 36) scale(0.0425 -0.0425)" d="M33 0V152L355 514V526H43V660H531V495L220 145V134H544V0Z"/><circle cx="34.5" cy="31" r="4.8"/></g>` +

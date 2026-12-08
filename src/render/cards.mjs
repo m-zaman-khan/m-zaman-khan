@@ -22,8 +22,8 @@ function frame(t, v, { head, cue, title, desc, body, css }) {
     ? head.map((l, i) => T("ttl", 56, 176 + i * 62, l)).join("") + (cue ? T("cue", 58, 304, cue) : "")
     : head.map((l, i) => T("ttl", 32, 72 + i * 54, l)).join("");
   const style = fontFaces(["display", "body", "mono"]) +
-    `.bg{fill:${t.bg}}.ttl{font:800 ${wide ? 52 : 46}px ${FAMILY.display};fill:${t.ink};letter-spacing:-1px}.cue{font:400 25px ${FAMILY.body};fill:${t.blue}}.t{font:400 25px ${FAMILY.body};fill:${t.ink}}.sm{font:400 23px ${FAMILY.body};fill:${t.inkFaint}}` +
-    `.m{font:400 25px ${FAMILY.mono};fill:${t.ink}}.h{font:800 27px ${FAMILY.display};fill:${t.ink};letter-spacing:-.3px}` +
+    `.bg{fill:${t.bg}}.ttl{font:800 ${wide ? 52 : 46}px ${FAMILY.display};fill:${t.ink};letter-spacing:-1px}.cue{font:400 25px ${FAMILY.body};fill:${t.blue}}.t{font:400 27px ${FAMILY.body};fill:${t.ink}}.sm{font:400 26px ${FAMILY.body};fill:${t.inkFaint}}` +
+    `.m{font:400 26px ${FAMILY.mono};fill:${t.ink}}.h{font:800 28px ${FAMILY.display};fill:${t.ink};letter-spacing:-.3px}` +
     `.big{font:800 56px ${FAMILY.display};letter-spacing:-1px;stroke:${t.bg};stroke-width:8px;paint-order:stroke}` +
     `.ok{fill:${t.ok}}.bad{fill:${t.bad}}.warn{fill:${t.warn}}.blue{fill:${t.blue}}.dim{fill:${t.inkDim}}.faint{fill:${t.inkFaint}}` +
     `.panel{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.card{fill:${t.bg};stroke:${t.line2};stroke-width:1.5}` +
@@ -39,7 +39,7 @@ function frame(t, v, { head, cue, title, desc, body, css }) {
 
 // ---------------------------------------------------------------- SEO Supervisor
 function seo(t, v) {
-  const L = 12, CX = 140, CY = 232, R = 92;
+  const L = 17, CX = 140, CY = 232, R = 92;
   const at = s => { const a = Math.PI - (s / 100) * Math.PI; return [(CX + R * Math.cos(a)).toFixed(1), (CY - R * Math.sin(a)).toFixed(1)]; };
   const arc = (s0, s1, c) => `<path d="M${at(s0)} A${R} ${R} 0 0 1 ${at(s1)}" style="fill:none;stroke:${t[c]};stroke-width:16"/>`;
   const bands = [[0, 39, "bad"], [40, 59, "warn"], [60, 74, "gold"], [75, 89, "lime"], [90, 100, "ok"]].map(([a, b, c]) => arc(a + 0.9, b + 0.1, c)).join("");
@@ -77,7 +77,7 @@ function seo(t, v) {
 
 // ---------------------------------------------------------------- Delivery ledger
 function delivery(t, v) {
-  const L = 12;
+  const L = 15;
   const body =
     `<rect class="phone" x="36" y="24" width="220" height="352" rx="30"/>` + rule(116, 176, 46) +
     T("sm", 60, 94, "Your day") + T("m d0", 60, 132, "£46.50") + T("m d1", 60, 132, "£55.80") + rule(56, 236, 156) +
@@ -97,7 +97,7 @@ function delivery(t, v) {
 
 // ---------------------------------------------------------------- CRM with no signal
 function crm(t, v) {
-  const L = 12;
+  const L = 16;
   const bars = cls => `<g class="bars ${cls}">${[0, 1, 2, 3].map(i => `<rect x="${48 + i * 9}" y="${74 - 6 - i * 5}" width="5" height="${6 + i * 5}" rx="1.5"/>`).join("")}</g>`;
   const rows = ["Gutter repair, 14 Oak St", "Roof leak, 3 Mill Lane", "Quote, 9 Park Ave"];
   const body =
@@ -119,9 +119,9 @@ function crm(t, v) {
 
 // ---------------------------------------------------------------- AI pipeline
 function ai(t, v) {
-  const L = 13;
+  const L = 19;
   const runs = [[0, "bad", 0.3, 1.25], [1, "bad", 1.3, 2.25], [2, "bad", 2.3, 3.25], [3, "bad", 3.3, 4.6], [0, "faint", 4.8, 7.3], [1, "faint", 7.4, null]];
-  const steps = [["Research", 24, 170], ["Write", 206, 150], ["Second AI check", 368, 248]];
+  const steps = [["Research", 24, 170], ["Write", 206, 140], ["Second AI check", 358, 258]];
   const body =
     G("lb", T("t bad", 32, 54, "Before")) + G("ln", T("t ok", 32, 54, "Now")) +
     runs.map(([n, c], i) => T(`sm u${i}${c === "bad" ? " bad" : ""}`, 608, 54, `AI runs today: ${n}`, "end")).join("") +
@@ -144,7 +144,7 @@ function ai(t, v) {
 
 // ---------------------------------------------------------------- Schools
 function schools(t, v) {
-  const L = 11;
+  const L = 14.5;
   const counts = [[0, 0.3, 1.75], [18, 1.8, 2.55], [39, 2.6, 3.35], [61, 3.4, null]];
   const list = [["School 14", 1.8], ["School 27", 2.6], ["School 31", null], ["School 52", 3.4]];
   const body =
@@ -166,7 +166,7 @@ function schools(t, v) {
 
 // ---------------------------------------------------------------- Towing pages
 function towing(t, v) {
-  const L = 12;
+  const L = 18;
   const towns = [["Fairview", null], ["Lakeside", null], ["Elm Creek", "week 2"], ["Hillcrest", "week 3"]];
   const body =
     G("lst", T("h e1", 32, 60, "Release week 1 of 25") + T("h e9", 32, 60, "Release week 9 of 25") +

@@ -1,86 +1,75 @@
-// A year of activity from both accounts: one sentence whose numbers roll in, over a skyline of the 53 weeks
-// that rises in a wave. The busiest month's weeks take the accent; this week's top keeps a slow pulse.
+// The year, from both accounts: 53 weekly columns whose height is the week's activity, each stacked work (full
+// accent, at the base) under personal (a lighter step of the same hue). It marks the busiest month, the longest
+// run and this week, rises once and holds still. The sentence that reads it lives in README.md as real text.
+// "wide" fills GitHub's desktop column; "narrow" is drawn for phones, with nothing under 26 units.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
-import { summarize, weeks, heights, weekStarts } from "../activity.mjs";
+import { summarize, weekSplit, heights, weekStarts, yearSentence } from "../activity.mjs";
 
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-// Widths of the fixed words at 40px Geist, measured in Chrome (out/measure.svg); digits are Geist Mono, 24px each.
-const WORD = { contributionsOn: 316, daysInYear: 383, longestRun: 240, daysBusiest: 399 };
-const DIGIT = 24, LINE = 48;
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const LAYOUT = {
+  wide: { W: 1200, H: 400, x0: 56, x1: 1144, base: 300, maxH: 170, bar: 14, text: 21, keyY: [52, 86], tickY: 334, bracketY: 352, runY: 384, ticks: "all" },
+  narrow: { W: 640, H: 470, x0: 32, x1: 608, base: 330, maxH: 196, bar: 7, text: 26, keyY: [50, 90], tickY: 370, bracketY: 392, runY: 434, ticks: "quarters" },
+};
+const T = (cls, x, y, s, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(s)}</text>`;
+const r1 = n => Math.round(n * 10) / 10;
 
-/** A number whose digits roll up from 0, like an odometer, at (x, y). Returns [svg, css, width]. */
-function odometer(id, value, x, y, delay) {
-  const s = value.toLocaleString("en-US");
-  let svg = "", css = "", cx = x;
-  [...s].forEach((c, k) => {
-    const isDigit = /\d/.test(c), at = cx;
-    cx += isDigit ? DIGIT : DIGIT * 0.5;
-    if (!isDigit) { svg += `<text class="num" x="${at - DIGIT * 0.22}" y="${y}">${esc(c)}</text>`; return; }
-    const d = +c, cls = `${id}${k}`, shift = d * LINE;
-    svg += `<clipPath id="c${cls}"><rect x="${at}" y="${y - 38}" width="${DIGIT}" height="${LINE}"/></clipPath>` +
-      `<g clip-path="url(#c${cls})"><g class="o ${cls}">` +
-      Array.from({ length: 10 }, (_, j) => `<text class="num" x="${at}" y="${y + j * LINE}">${j}</text>`).join("") + `</g></g>`;
-    css += `.${cls}{transform:translateY(-${shift}px);animation:roll-${cls} 1.4s cubic-bezier(.32,.72,0,1) ${(delay + k * 0.06).toFixed(2)}s both}` +
-      `@keyframes roll-${cls}{from{transform:translateY(0)}to{transform:translateY(-${shift}px)}}`;
-  });
-  return [svg, css, cx - x];
-}
+export function renderActivity(t, days, v = "wide") {
+  const L = LAYOUT[v], s = summarize(days), split = weekSplit(days), starts = weekStarts(days);
+  const totals = split.map(w => w.work + w.personal), hs = heights(totals, L.maxH);
+  const pitch = (L.x1 - L.x0) / 53, colX = i => L.x0 + i * pitch + (pitch - L.bar) / 2;
 
-export function renderActivity(t, days) {
-  const W = 1200, H = 600, X = 72;
-  const sum = summarize(days), totals = weeks(days), hs = heights(totals, 190), starts = weekStarts(days);
-  const busy = sum.busiestMonth.month, monthName = MONTHS[+busy.slice(5, 7) - 1];
-
-  // the sentence
-  const [n1, c1, w1] = odometer("a", sum.total, X, 120, 0.2);
-  const x2 = X + w1 + WORD.contributionsOn;
-  const [n2, c2, w2] = odometer("b", sum.activeDays, x2, 120, 0.35);
-  const x3 = X + WORD.longestRun;
-  const [n3, c3, w3] = odometer("c", sum.longestStreak, x3, 178, 0.5);
-  const sentence =
-    n1 + `<text class="w" x="${X + w1}" y="120" xml:space="preserve"> contributions on </text>` + n2 +
-    `<text class="w" x="${x2 + w2}" y="120" xml:space="preserve"> days in the last year.</text>` +
-    `<text class="w" x="${X}" y="178" xml:space="preserve">Longest run: </text>` + n3 +
-    `<text class="w" x="${x3 + w3}" y="178" xml:space="preserve"> days. Busiest month: </text>` +
-    `<text class="w strong" x="${x3 + w3 + WORD.daysBusiest}" y="178">${monthName}.</text>` +
-    `<text class="cap" x="${X}" y="232">Personal and work accounts combined, updated every day.</text>`;
-
-  // the skyline: oblique boxes along one row, painted left to right so each covers the one before
-  const B = 13, D = 13, STEP = (W - 2 * X - D * 0.6) / 53, BASE = 540;
-  const P = (x, y, z) => `${(x + y * 0.6).toFixed(1)},${(BASE - z - y * 0.35).toFixed(1)}`;
+  // columns: work at the base, personal on top, the split taken from the week's own counts
   let cols = "", css = "";
-  hs.forEach((h, i) => {
-    const x = X + i * STEP, inBusy = starts[i].slice(0, 7) === busy || (i < 52 && starts[i + 1].slice(0, 7) === busy && starts[i] < busy + "-01");
-    const cls = inBusy ? "hi" : "sil";
-    const g = h < 1
-      ? `<polygon class="lo" points="${P(x, 0, 0)} ${P(x + B, 0, 0)} ${P(x + B, D, 0)} ${P(x, D, 0)}"/>`
-      : `<polygon class="${cls}" points="${P(x, 0, 0)} ${P(x + B, 0, 0)} ${P(x + B, D, 0)} ${P(x + B, D, h)} ${P(x, D, h)} ${P(x, 0, h)}"/>` +
-        `<polyline class="lo nf" points="${P(x, 0, h)} ${P(x + B, 0, h)} ${P(x + B, D, h)}"/><polyline class="lo nf" points="${P(x + B, 0, h)} ${P(x + B, 0, 0)}"/>`;
-    cols += `<g class="col k${i}">${g}</g>`;
-    css += `.k${i}{animation-delay:${(0.15 + i * 0.018).toFixed(3)}s}`;
+  split.forEach((w, i) => {
+    const x = r1(colX(i)), h = hs[i];
+    if (!totals[i] || h < 1.5) { cols += `<rect class="empty" x="${x}" y="${L.base - 3}" width="${L.bar}" height="3" rx="1.5"/>`; return; }
+    const hw = r1((h * w.work) / totals[i]), hp = r1(h - hw);
+    cols += `<g class="c c${i}">` +
+      (hw > 0 ? `<rect class="wk" x="${x}" y="${r1(L.base - hw)}" width="${L.bar}" height="${hw}" rx="${Math.min(2, L.bar / 3)}"/>` : "") +
+      (hp > 0 ? `<rect class="ps" x="${x}" y="${r1(L.base - h)}" width="${L.bar}" height="${hp}" rx="${Math.min(2, L.bar / 3)}"/>` : "") + `</g>`;
+    css += `.c${i}{animation-delay:${(0.15 + i * 0.012).toFixed(3)}s}`;
   });
-  const last = X + 52 * STEP, today = P(last + B / 2, D / 2, hs[52] + 9).split(",");
-  const ticks = starts.map((d, i) => (i && d.slice(5, 7) !== starts[i - 1].slice(5, 7) && ["01", "04", "07", "10"].includes(d.slice(5, 7))
-    ? `<text class="tick" x="${(X + i * STEP).toFixed(1)}" y="${BASE + 34}">${MONTHS[+d.slice(5, 7) - 1].slice(0, 3)}</text>` : "")).join("");
 
-  const style = fontFaces(["body", "mono"]) +
-    `.bg{fill:${t.bg}}.w{font:400 40px ${FAMILY.body};fill:${t.inkDim}}.strong{fill:${t.ink}}` +
-    `.num{font:400 40px ${FAMILY.mono};fill:${t.blue}}.cap{font:400 26px ${FAMILY.body};fill:${t.inkFaint}}` +
-    `.tick{font:400 22px ${FAMILY.body};fill:${t.inkFaint}}` +
-    `.sky polygon,.sky polyline{fill:${t.bg};stroke:${t.inkFaint};stroke-width:1.2;stroke-linejoin:round}` +
-    `.sky .sil{stroke:${t.inkDim}}.sky .hi{stroke:${t.blue};stroke-width:1.6}.sky .lo{stroke:${t.line2}}.sky .nf{fill:none}` +
-    `.col{transform-box:fill-box;transform-origin:50% 100%;animation:rise .9s cubic-bezier(.32,.72,0,1) both}` +
-    `@keyframes rise{from{transform:scaleY(.02)}to{transform:scaleY(1)}}` +
-    `.now{fill:${t.blue};transform-box:fill-box;transform-origin:center;animation:pulse 2.4s ease-in-out 2s infinite both}` +
-    `@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}` +
-    c1 + c2 + c3 + css;
-
-  const body = `<rect class="bg" width="${W}" height="${H}" rx="24"/>` + sentence +
-    `<g class="sky">${cols}</g><circle class="now" cx="${today[0]}" cy="${today[1]}" r="4.5"/>` + ticks;
-  return svgDoc({
-    width: W, height: H, title: `${sum.total.toLocaleString("en-US")} contributions in the last year`,
-    desc: `${sum.total.toLocaleString("en-US")} contributions on ${sum.activeDays} days in the last year, across his personal and work GitHub accounts. Longest run: ${sum.longestStreak} days. Busiest month: ${monthName}. Drawn as 53 weekly columns.`,
-    css: style, body,
+  // month ticks along the base: every month on desktop, the quarters on a phone
+  let ticks = "";
+  starts.forEach((d, i) => {
+    const m = +d.slice(5, 7) - 1;
+    if (!i || m === +starts[i - 1].slice(5, 7) - 1) return;
+    if (L.ticks === "quarters" && m % 3) return;
+    if (colX(i) > L.x1 - 2 * L.text) return;
+    ticks += T("lab", r1(colX(i)), L.tickY, MON[m]);
   });
+
+  // the busiest month: a label over its tallest week
+  const busy = s.busiestMonth.month;
+  let top = -1;
+  starts.forEach((d, i) => { if ((d.slice(0, 7) === busy || (starts[i + 1] || "").slice(0, 7) === busy) && (top < 0 || hs[i] > hs[top])) top = i; });
+  const bx = colX(top) + L.bar / 2, anchorEnd = bx > L.W * 0.75;
+  const busiest = top < 0 ? "" : T("ink", r1(anchorEnd ? colX(top) + L.bar : bx), r1(L.base - hs[top] - 14), "busiest month", anchorEnd ? "end" : "middle");
+
+  // the longest run: a bracket under the weeks it spans
+  const wk = date => Math.max(0, starts.findLastIndex(d => d <= date));
+  let run = "";
+  if (s.streakStart && s.longestStreak > 1) {
+    const a = colX(wk(s.streakStart)), b = colX(wk(s.streakEnd)) + L.bar, y = L.bracketY;
+    const label = `longest run, ${s.longestStreak} days`, half = label.length * L.text * 0.26;
+    const mid = Math.min(Math.max((a + b) / 2, L.x0 + half), L.x1 - half);
+    run = `<path class="br" d="M${r1(a)} ${y - 8}V${y}H${r1(b)}V${y - 8}"/>` + T("lab", r1(mid), L.runY, label, "middle");
+  }
+
+  // this week: a still dot over the newest column
+  const now = `<circle class="now" cx="${r1(colX(52) + L.bar / 2)}" cy="${r1(L.base - hs[52] - (L.text * 0.6))}" r="${v === "wide" ? 5 : 6}"/>`;
+  const key = (y, cls, label) => `<rect class="${cls}" x="${L.x0}" y="${y - L.text * 0.72}" width="${L.text * 0.8}" height="${L.text * 0.8}" rx="3"/>` + T("lab", L.x0 + L.text * 1.25, y, label);
+
+  const style = fontFaces(["body"]) +
+    `.bg{fill:${t.bg}}.lab{font:400 ${L.text}px ${FAMILY.body};fill:${t.inkFaint}}.ink{font:400 ${L.text}px ${FAMILY.body};fill:${t.ink}}` +
+    `.wk{fill:${t.blue}}.ps{fill:${t.blueSoft}}.empty{fill:${t.line2}}.now{fill:${t.ink}}.br{fill:none;stroke:${t.inkFaint};stroke-width:2;stroke-linejoin:round}` +
+    `.c{transform-box:fill-box;transform-origin:50% 100%;animation:rise .6s cubic-bezier(.23,1,.32,1) both}@keyframes rise{from{transform:scaleY(.02)}to{transform:none}}` +
+    `.ann{animation:fade .5s cubic-bezier(.23,1,.32,1) 1.1s both}@keyframes fade{from{opacity:0}to{opacity:1}}` + css;
+  const body = `<rect class="bg" width="${L.W}" height="${L.H}" rx="24"/>` +
+    `<g class="ann">${key(L.keyY[0], "wk", "work account")}${key(L.keyY[1], "ps", "personal account")}</g>` +
+    cols + `<g class="ann">${busiest}${run}${now}</g>` + ticks;
+  return svgDoc({ width: L.W, height: L.H, title: "A year of GitHub activity, work and personal accounts",
+    desc: `${yearSentence(days)} Drawn as 53 weekly columns, each split into the work account at the base and the personal account on top.`, css: style, body });
 }

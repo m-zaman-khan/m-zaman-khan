@@ -11,10 +11,11 @@ export const SPRING_S = +(-Math.log(0.002) / (ZETA * W0)).toFixed(2);
 const x = t => 1 - Math.exp(-ZETA * W0 * t) * (Math.cos(WD * t) + ((ZETA * W0) / WD) * Math.sin(WD * t));
 EASE.spring = `linear(${Array.from({ length: 31 }, (_, i) => (i === 30 ? 1 : +x((i / 30) * SPRING_S).toFixed(4))).join(",")})`;
 
-/** One element's timeline. stops: [[seconds, css, easeToNext?]...], starting at 0. `final` is its base style. */
-export function track(cls, loop, stops, final) {
+/** One element's timeline. stops: [[seconds, css, easeToNext?]...], starting at 0. `final` is its base style.
+ * `times` is "infinite" for loops, or 1 for a sequence that plays once and holds its last frame. */
+export function track(cls, loop, stops, final, times = "infinite") {
   const kf = stops.map(([t, css, ease]) => `${((t / loop) * 100).toFixed(2)}%{${css}${ease ? `;animation-timing-function:${ease}` : ""}}`).join("");
-  return `.${cls}{${final};animation:${cls}-k ${loop}s linear infinite both}@keyframes ${cls}-k{${kf}}`;
+  return `.${cls}{${final};animation:${cls}-k ${loop}s linear ${times} both}@keyframes ${cls}-k{${kf}}`;
 }
 
 const IN = "opacity:0;transform:translateY(8px)", ON = "opacity:1;transform:none", GONE = "opacity:0;transform:none";
