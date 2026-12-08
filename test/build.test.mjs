@@ -60,3 +60,20 @@ test("a broken image stops the whole run before anything is written", async () =
   await assert.rejects(build({ live: false, outDir, renderers: bad }), /header-light.svg: .*script/);
   assert.ok(!existsSync(join(outDir, "activity-light.svg")));
 });
+
+test("a work calendar with no private counts is refused, so the year is never drawn thin", async () => {
+  const cal = { contributionCalendar: { weeks: [] }, hasAnyRestrictedContributions: false };
+  await assert.rejects(fetchCalendar("work-login", { token: "t", label: "the work account", requirePrivate: true,
+    fetchImpl: reply(200, { data: { user: { contributionsCollection: cal } } }) }), /the work account.*private/);
+  const ok = await fetchCalendar("work-login", { token: "t", label: "the work account", requirePrivate: true,
+    fetchImpl: reply(200, { data: { user: { contributionsCollection: { ...cal, hasAnyRestrictedContributions: true } } } }) });
+  assert.deepEqual(ok, {});
+});
+
+test("building the year rewrites the sentence between the README markers, and nothing else", async () => {
+  const outDir = mkdtempSync(join(tmpdir(), "readme-")), readme = join(outDir, "README.md");
+  writeFileSync(readme, "top\n<!--YEAR:START-->\nold\n<!--YEAR:END-->\nbottom\n");
+  await build({ live: false, outDir, readme, only: ["activity"] });
+  const text = readFileSync(readme, "utf8");
+  assert.match(text, /^top\n<!--YEAR:START-->\n.+longest run 19 days.+\n<!--YEAR:END-->\nbottom\n$/s);
+});

@@ -11,7 +11,8 @@ const range = (start, n, count = 1) => {
 };
 
 test("both accounts on 8 Dec 2026 add up to the real year", () => {
-  assert.deepEqual(summarize(combine(fx.personal, fx.work)), {
+  const s = summarize(combine(fx.personal, fx.work));
+  assert.deepEqual({ total: s.total, activeDays: s.activeDays, longestStreak: s.longestStreak, busiestMonth: s.busiestMonth }, {
     total: 2661, activeDays: 224, longestStreak: 19, busiestMonth: { month: "2026-11", total: 1187 },
   });
 });
@@ -52,4 +53,37 @@ test("week starts are the Sundays the 53 columns begin on", async () => {
   assert.equal(s.length, 53);
   assert.equal(s.at(-1), "2026-12-06");
   assert.ok(s.every(d => new Date(d + "T00:00:00Z").getUTCDay() === 0));
+});
+
+test("each day keeps how much came from each account", () => {
+  const d = combine({ "2026-03-01": 2 }, { "2026-03-01": 5, "2026-03-02": 1 });
+  assert.deepEqual(d, [{ date: "2026-03-01", count: 7, personal: 2, work: 5 }, { date: "2026-03-02", count: 1, personal: 0, work: 1 }]);
+});
+
+test("the longest run knows its first and last day", () => {
+  const s = summarize(combine(range("2026-01-01", 5), range("2026-02-01", 2)));
+  assert.equal(s.longestStreak, 5);
+  assert.equal(s.streakStart, "2026-01-01");
+  assert.equal(s.streakEnd, "2026-01-05");
+});
+
+test("weekly columns split into work and personal, adding up to the weekly totals", async () => {
+  const { weekSplit } = await import("../src/activity.mjs");
+  const days = combine(fx.personal, fx.work), split = weekSplit(days), totals = weeks(days);
+  assert.equal(split.length, 53);
+  split.forEach((w, i) => assert.equal(w.work + w.personal, totals[i]));
+  assert.ok(split.some(w => w.work > 0) && split.some(w => w.personal > 0));
+});
+
+test("the daily sentence says how much is on the work account, in plain words", async () => {
+  const { yearSentence } = await import("../src/activity.mjs");
+  const most = yearSentence(combine(range("2026-05-01", 10, 1), range("2026-05-01", 10, 3)));
+  assert.equal(most, "Most of this year’s GitHub activity is on my work account. Active on 10 days, longest run 10 days, busiest in May.");
+  const half = yearSentence(combine(range("2026-05-01", 10, 4), range("2026-05-01", 10, 5)));
+  assert.match(half, /^More than half of this year’s GitHub activity is on my work account./);
+  const some = yearSentence(combine(range("2026-05-01", 10, 3), range("2026-05-01", 10, 1)));
+  assert.match(some, /^25% of this year’s GitHub activity is on my work account./);
+  const real = yearSentence(combine(fx.personal, fx.work));
+  assert.match(real, /Active on 224 days, longest run 19 days, busiest in November.$/);
+  assert.doesNotMatch(real, /[–—]/);
 });
