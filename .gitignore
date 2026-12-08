@@ -1,0 +1,6 @@
+node_modules/
+out/
+.superpowers/
+hairline/*-motion.png
+hairline/*-blind.png
+docs/

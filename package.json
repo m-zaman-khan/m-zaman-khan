@@ -1,0 +1,13 @@
+{
+  "name": "m-zaman-khan",
+  "private": true,
+  "type": "module",
+  "description": "Builds the animated images for github.com/m-zaman-khan",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "build": "node src/build.mjs"
+  }
+}

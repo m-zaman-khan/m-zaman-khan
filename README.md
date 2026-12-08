@@ -1,0 +1,101 @@
+<a href="https://zamankhan.dev">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <img alt="Muhammad Zaman Khan, software engineer in Lahore. He built a ledger that can’t drift, a CRM that works with no signal, an SEO tool that lives inside AI agents." src="assets/header-light.svg" width="100%">
+</picture>
+</a>
+
+I build whole products, from the database to the screen, and I put the rules into the system itself, where no one has to remember them. I work from Lahore (UTC+5) with teams in any time zone.
+
+Most of my work is for clients, so the code is private. Below is what I’ve built and why. The full case studies, with diagrams, are on [zamankhan.dev](https://zamankhan.dev).
+
+## Open source
+
+<a href="https://github.com/m-zaman-khan/seo-supervisor">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/seo-dark.svg">
+  <img alt="SEO Supervisor: open source, on npm, an SEO checker inside Claude Code and 20 other agents." src="assets/seo-light.svg" width="100%">
+</picture>
+</a>
+
+AI coding agents build a lot of websites now, and most of them don’t check SEO unless asked. One stray noindex or bad redirect can quietly drop a site from Google.
+
+So I built [SEO Supervisor](https://github.com/m-zaman-khan/seo-supervisor), which puts an SEO checker inside the agent. It crawls a site the way Google and Bing do, checks it against 179 rules taken from their own documentation, and writes one report an owner can follow, with the evidence for every problem. Then it fixes what’s safe in code and asks before anything risky. On real sites it has caught a staging copy that Google could still index, and a publish switch that didn’t actually hide pages.
+
+```
+npx seo-supervisor
+```
+
+Then run `/seo-audit` in Claude Code, Cursor, Codex or one of 18 other agents. See the [website](https://seo-supervisor.zamankhan.dev) and a [sample report](https://seo-supervisor.zamankhan.dev/report).
+
+## Selected work
+
+<a href="https://zamankhan.dev/projects/last-mile-delivery-platform">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-delivery-dark.svg">
+  <img alt="Money that can’t drift: a ledger whose postings always sum to 0.00. Delivery platform for a UK startup." src="assets/work-delivery-light.svg" width="100%">
+</picture>
+</a>
+
+**A delivery platform for a UK startup**, built largely on my own. React, React Native, Supabase, Postgres.
+Five apps move money and share one database, so I put the rules in the database instead of trusting every app to get them right. A balance is the sum of a ledger that refuses any entry that doesn’t add up, so every payout matches to the penny. Row-level security decides what each franchise can see, so a missed check in an app returns nothing instead of someone else’s customers. The rider app saves each action on the phone first, so a dropped signal never loses a pickup.
+
+<a href="https://zamankhan.dev/projects/trade-contractor-seo-platform">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-trade-dark.svg">
+  <img alt="A CRM that works with no signal: jobs queue on the phone and move into the account once each. SEO and lead platform for US trade contractors." src="assets/work-trade-light.svg" width="100%">
+</picture>
+</a>
+
+**An SEO and lead platform for US trade contractors**, built from scratch on my own. Next.js, Strapi, Prisma, Postgres.
+Google now shows it over a million times a month. Its free CRM runs in the browser first, on the same code as the server, so a contractor can use it on a job site with no signal and no account, and nothing is lost when they sign up. When template pages got too heavy for phones, I made each page load only its own builder. That cut about 2.2 MB of JavaScript to 0.5 MB.
+
+<a href="https://zamankhan.dev/projects/talent-platform-ai-content">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-ai-dark.svg">
+  <img alt="AI that spends money on purpose: saves start nothing; one button sends a request through research, writing and review to a draft that waits for an editor." src="assets/work-ai-light.svg" width="100%">
+</picture>
+</a>
+
+**Content pipelines for Softaims’ developer-hiring platform.** Next.js, Strapi, OpenAI Batch API.
+AI rewrote a case study every time an editor saved, and editors save constantly. I moved generation behind a button, ran the writing and an independent AI review as batch jobs at half the price, and made every draft wait for an editor. The same design now drafts blog posts for about 8 cents each in testing.
+
+<a href="https://zamankhan.dev/projects/academia-connect">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-schools-dark.svg">
+  <img alt="73 schools, one monthly list: schools fill in as their reports arrive, and the ones still missing get a reminder." src="assets/work-schools-light.svg" width="100%">
+</picture>
+</a>
+
+**A school platform for 73 schools and 50,000+ students.** React, React Native, Supabase.
+I led the team of three and took the requirements straight from the Fund’s director. Head office needed to know which schools had sent their monthly reports, so each school sends all eight together, built from its live records, and head office sees one list of who has reported and who hasn’t. It won 1st place as our final-year project.
+
+<a href="https://zamankhan.dev/projects/local-business-seo-sites">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-towing-dark.svg">
+  <img alt="Pages released at Google’s pace: town pages go live column by column, week after week." src="assets/work-towing-light.svg" width="100%">
+</picture>
+</a>
+
+**A local SEO site for a towing company.** Next.js, Sanity.
+The company needed a page for every service in every town it covers. I didn’t want Google meeting thousands of small-town pages at once, so I built a 25-week release: the strongest pages go first, small towns follow only while Google keeps indexing, and the client’s team moves each week forward by changing one number. It’s live, and it brings the business a steady flow of inbound calls.
+
+## A year of work
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/activity-dark.svg">
+  <img alt="A year of GitHub activity across his personal and work accounts, redrawn every day: contributions, active days, longest run and busiest month, over a skyline of 53 weeks." src="assets/activity-light.svg" width="100%">
+</picture>
+
+## Stack
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <img alt="Stack: TypeScript, React, Next.js, Tailwind CSS, React Native, Expo, Node.js, FastAPI, Ruby on Rails, PostgreSQL, Supabase, Prisma, Strapi, Sanity, OpenAI, Anthropic, Docker, Vercel, GitHub Actions." src="assets/stack-light.svg" width="100%">
+</picture>
+
+## Contact
+
+Read the case studies on [zamankhan.dev](https://zamankhan.dev), find me on [LinkedIn](https://www.linkedin.com/in/mzamankhan), or [book a 15-minute call](https://cal.com/zaman-khan/intro).
+
+<sub>Every picture here is drawn by [this repo](src/), in plain SVG with no outside services. The year of work redraws itself every day from both of my GitHub accounts.</sub>
