@@ -1,22 +1,42 @@
-// The header: his name, what he is, things he built lately typed in turn, and the phone stack breathing open
-// while one bright edge runs from the screen down to the data and back up.
+// The header: his name, what he is, and three things he built, typed in turn. Beside them, three live tiles
+// from the real work; the tile for the phrase being typed lights up and plays its moment.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
-import { PARTS, figureCss, nodeSvg } from "./figure.mjs";
+import { EASE, SPRING_S, track } from "./motion.mjs";
 
 const RECENT = ["a ledger that can’t drift.", "a CRM that works with no signal.", "an SEO tool that lives inside AI agents."];
-const LOOP = 9; // seconds per breath of the stack
-// when the bright edge sits on each layer, as fractions of the loop: down from the glass, then back up
-const VISITS = { glass: [0.34, 0.86], app: [0.42, 0.78], server: [0.5, 0.7], data: [0.6] };
+const LOOP = 12, X = 790, TW = 360, TH = 104, TY = [36, 168, 300];
+const T = (cls, x, y, str, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(str)}</text>`;
+const tick = (x, y) => `<polyline class="tk" points="${x},${y} ${x + 6},${y + 6} ${x + 17},${y - 7}"/>`;
 
-function layerCss(layers) {
-  return layers.map((l, i) => {
-    const lift = (l.apartY * 0.85).toFixed(2), name = l.name;
-    const breathe = l.apartY ? `@keyframes b-${name}{0%,12%{transform:translateY(0)}30%,72%{transform:translateY(-${lift}px)}90%,100%{transform:translateY(0)}}` +
-      `.L-${name}{animation:b-${name} ${LOOP}s cubic-bezier(.32,.72,0,1) ${(i * 0.08).toFixed(2)}s infinite both}` : "";
-    const stops = VISITS[name].map(at => `${((at - 0.03) * 100).toFixed(1)}%{opacity:0}${(at * 100).toFixed(1)}%{opacity:1}${((at + 0.04) * 100).toFixed(1)}%{opacity:0}`).join("");
-    return breathe + `@keyframes h-${name}{0%{opacity:0}${stops}100%{opacity:0}}.H-${name}{opacity:0;animation:h-${name} ${LOOP}s linear infinite both}`;
-  }).join("");
+/** Tile k is lit while phrase k is typed, and flips from its before to its after state a second in. */
+function tileCss(k) {
+  const a = 4 * k, on = "opacity:1", dim = "opacity:.42";
+  const lit = k === 0 ? [[0, dim], [0.1, dim, EASE.out], [0.5, on], [3.8, on, EASE.out], [4.2, dim], [LOOP, dim]]
+    : [[0, dim], [a - 0.2, dim, EASE.out], [a + 0.2, on], [a + 3.8, on, EASE.out], [Math.min(a + 4.2, LOOP), dim], [LOOP, dim]];
+  const hl = lit.map(([t, css, e]) => [t, css === on ? "opacity:1" : "opacity:0", e]);
+  const flip = (show, hide) => k === 0
+    ? [[0, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]]
+    : [[0, show], [a, show, EASE.out], [a + 0.15, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]];
+  return track(`tile${k}`, LOOP, lit, on) + track(`hl${k}`, LOOP, hl, "opacity:0") +
+    track(`af${k}`, LOOP, flip("opacity:1", "opacity:0"), "opacity:1") + track(`bf${k}`, LOOP, flip("opacity:0", "opacity:1"), "opacity:0");
+}
+
+function tiles(t) {
+  const box = (k, inner) => { const y = TY[k]; return `<g class="tile${k}"><rect class="tile" x="${X}" y="${y}" width="${TW}" height="${TH}" rx="18"/><rect class="tlh hl${k}" x="${X}" y="${y}" width="${TW}" height="${TH}" rx="18"/>${inner(y)}</g>`; };
+  const L = X + 24, R = X + TW - 24;
+  const bars = (y, cls) => `<g class="bars ${cls}">${[0, 1, 2, 3].map(i => `<rect x="${L + i * 8}" y="${y - 5 - i * 5}" width="5" height="${5 + i * 5}" rx="1.5"/>`).join("")}</g>`;
+  const CX = L + 38, R0 = 34;
+  const pt = s => { const ang = Math.PI - (s / 100) * Math.PI; return `${(CX + R0 * Math.cos(ang)).toFixed(1)},${(0 - R0 * Math.sin(ang)).toFixed(1)}`; };
+  const bands = [[0, 39, "bad"], [40, 59, "warn"], [60, 74, "gold"], [75, 89, "lime"], [90, 100, "ok"]]
+    .map(([a, b, c]) => `<path d="M${pt(a + 1.2)} A${R0} ${R0} 0 0 1 ${pt(b - 0.2)}" style="fill:none;stroke:${t[c]};stroke-width:8"/>`).join("");
+  return box(0, y => T("tt", L, y + 44, "£12.40 in, £12.40 out") +
+      `<g class="bf0">${T("ts", L, y + 82, "checking…")}</g><g class="af0">${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "Adds up to the penny")}</g>`) +
+    box(1, y => `<g class="bf1">${bars(y + 44, "")}${T("ts", L + 44, y + 44, "No signal")}${T("ts", L, y + 82, "3 jobs saved on the phone")}</g>` +
+      `<g class="af1">${bars(y + 44, "on")}${T("tt ok", L + 44, y + 44, "Back online")}${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "3 jobs synced")}</g>`) +
+    box(2, y => `<g transform="translate(0 ${y + 82})">${bands}<line class="ndl" x1="${CX - 28}" y1="0" x2="${CX}" y2="0"/><circle cx="${CX}" cy="0" r="4.5" style="fill:${t.ink}"/></g>` +
+      `<g class="bf2">${T("tn warn", L + 96, y + 80, "49")}${T("ts warn", L + 176, y + 82, "Poor")}</g><g class="af2">${T("tn ok", L + 96, y + 80, "86")}${T("tt ok", L + 176, y + 82, "Good")}</g>` +
+      T("ts", L + 176, y + 46, "SEO score"));
 }
 
 export function renderHeader(t) {
@@ -32,13 +52,16 @@ export function renderHeader(t) {
     `.role{font:400 34px ${FAMILY.body};fill:${t.inkDim}}.lead{font:400 34px ${FAMILY.body};fill:${t.ink}}` +
     `.rec{font:400 34px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r0{opacity:1}` +
     `.mark rect{fill:${t.ink}}.mark path{fill:${t.bg}}.mark circle{fill:${t.blue}}` +
-    figureCss(t) + layerCss(PARTS.layers) + typeIn +
-    `@media (prefers-reduced-motion: reduce){.H-glass,.H-app,.H-server,.H-data{opacity:0}.rec{opacity:0}.r0{opacity:1;clip-path:none}}`;
-
-  const layers = PARTS.layers.map(l => {
-    const bright = l.nodes.filter(n => n.cls === "sil").map(n => `<path class="nf hi" d="${n.d}"/>`).join("");
-    return `<g class="L-${l.name}">${l.nodes.map(nodeSvg).join("")}<g class="H-${l.name}">${bright}</g></g>`;
-  }).join("");
+    `.tile{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.tlh{fill:none;stroke:${t.blue};stroke-width:2.5}` +
+    `.tt{font:400 27px ${FAMILY.body};fill:${t.ink}}.ts{font:400 25px ${FAMILY.body};fill:${t.inkFaint}}.tn{font:800 46px ${FAMILY.display};letter-spacing:-1px}` +
+    `.ok{fill:${t.ok}}.warn{fill:${t.warn}}.tk{fill:none;stroke:${t.ok};stroke-width:3;stroke-linecap:round;stroke-linejoin:round}` +
+    `.bars rect{fill:${t.line2}}.bars.on rect{fill:${t.ok}}.ndl{stroke:${t.ink};stroke-width:3.5;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 50%}` +
+    `[class^="tile"],[class^="af"],[class^="bf"]{transform-box:fill-box}` +
+    [0, 1, 2].map(tileCss).join("") +
+    // the SEO tile's needle: resets to 49 as its turn starts, then springs to 86 with the flip
+    track("ndl", LOOP, [[0, "transform:rotate(154.8deg)"], [8.0, "transform:rotate(154.8deg)", EASE.out], [8.15, "transform:rotate(88.2deg)"],
+      [9.0, "transform:rotate(88.2deg)", EASE.spring], [9.0 + SPRING_S, "transform:rotate(154.8deg)"], [LOOP, "transform:rotate(154.8deg)"]], "transform:rotate(154.8deg)") +
+    typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r0{opacity:1;clip-path:none}}`;
 
   const body = `<rect class="bg" width="${W}" height="${H}" rx="24"/>` +
     `<g class="mark" transform="translate(72 64)"><rect width="44" height="44" rx="6"/><path transform="translate(5.5 36) scale(0.0425 -0.0425)" d="M33 0V152L355 514V526H43V660H531V495L220 145V134H544V0Z"/><circle cx="34.5" cy="31" r="4.8"/></g>` +
@@ -46,8 +69,8 @@ export function renderHeader(t) {
     `<text class="role" x="72" y="362">Software engineer in Lahore.</text>` +
     `<text x="72" y="406"><tspan class="lead">I built </tspan></text>` +
     RECENT.map((r, i) => `<text class="rec r${i}" x="168" y="406">${esc(r)}</text>`).join("") +
-    `<g class="f" transform="translate(700 -20) scale(1.3)">${layers}</g>`;
+    tiles(t);
 
   return svgDoc({ width: W, height: H + BAND, title: "Muhammad Zaman Khan, software engineer in Lahore",
-    desc: "A phone taken apart into glass, app, server and data breathes open while a bright edge runs down to the data and back. Beside it: things he built recently, a ledger that can't drift, a CRM that works with no signal, an SEO tool inside AI agents.", css, body });
+    desc: "Things he built, typed in turn: a ledger that can't drift, a CRM that works with no signal, an SEO tool that lives inside AI agents. Beside them, a tile for each: paid in £12.40, paid out £12.40, adds up; no signal, then back online with 3 jobs synced; an SEO score going from 49, Poor, to 86, Good.", css, body });
 }

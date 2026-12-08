@@ -7,7 +7,7 @@ if len(sys.argv) < 2:
     sys.exit("usage: python scripts/subset-fonts.py <portfolio assets/fonts dir>")
 SRC = pathlib.Path(sys.argv[1])
 OUT = pathlib.Path(__file__).resolve().parent.parent / "fonts"
-UNICODES = list(range(0x20, 0x7F)) + [0xA0, 0xD7, 0x2019, 0x2026]
+UNICODES = list(range(0x20, 0x7F)) + [0xA0, 0xA3, 0xD7, 0x2019, 0x2026]
 for name in ["bricolage-800", "geist-400", "geist-mono-400"]:
     opts = subset.Options()
     opts.flavor = "woff"
