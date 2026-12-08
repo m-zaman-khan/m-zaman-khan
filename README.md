@@ -111,7 +111,12 @@ More than half of this year’s GitHub activity is on my work account. Active on
 
 ## Stack
 
-TypeScript, React, Next.js, Tailwind CSS, React Native, Expo, Node.js, FastAPI, Ruby on Rails, PostgreSQL, Supabase, Prisma, Strapi, Sanity, the OpenAI and Anthropic APIs, Docker, GitHub Actions and Vercel.
+<picture>
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/stack-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/stack-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stack-m-dark.svg">
+  <img alt="Stack, from the screen to the data. Web screens: TypeScript, React, Next.js, Tailwind CSS. Phone apps: React Native, Expo. Servers: Node.js, FastAPI, Ruby on Rails. Content and AI: Strapi, Sanity, OpenAI, Anthropic. Data: PostgreSQL, Supabase, Prisma. Ships with Docker, GitHub Actions and Vercel." src="assets/stack-m-light.svg" width="100%" loading="lazy">
+</picture>
 
 ## Contact
 

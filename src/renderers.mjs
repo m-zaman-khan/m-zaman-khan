@@ -2,6 +2,7 @@
 import { renderHeader } from "./render/header.mjs";
 import { renderActivity } from "./render/activity.mjs";
 import { CARDS } from "./render/cards.mjs";
+import { renderStack } from "./render/stack.mjs";
 
 export const RENDERERS = {
   header: t => renderHeader(t, "wide"),
@@ -20,4 +21,6 @@ export const RENDERERS = {
   "work-schools-m": t => CARDS.schools(t, "narrow"),
   "work-towing": t => CARDS.towing(t, "wide"),
   "work-towing-m": t => CARDS.towing(t, "narrow"),
+  stack: t => renderStack(t, "wide"),
+  "stack-m": t => renderStack(t, "narrow"),
 };
