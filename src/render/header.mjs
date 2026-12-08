@@ -1,11 +1,16 @@
 // The header: his name, what he is, and three things he built, typed in turn. Beside them, three live tiles
-// from the real work; the tile for the phrase being typed lights up and plays its moment.
+// from the real work; the tile for the phrase being typed lights up and plays its moment. "wide" (desktop) puts
+// the tiles beside the name; "narrow" (phones) stacks them under it, so their words stay readable.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
 import { EASE, SPRING_S, track } from "./motion.mjs";
 
 const RECENT = ["a ledger that can’t drift.", "a CRM that works with no signal.", "an SEO tool that lives inside AI agents."];
-const LOOP = 12, X = 790, TW = 360, TH = 104, TY = [36, 168, 300];
+const LOOP = 12, TH = 104;
+const LAYOUT = {
+  wide: { W: 1200, H: 440, X: 790, TW: 360, TY: [36, 168, 300], name: 92, nameY: [214, 306], mark: [72, 64], text: 34, roleY: 362, builtY: 406, phraseX: 168 },
+  narrow: { W: 640, H: 700, X: 32, TW: 576, TY: [338, 456, 574], name: 72, nameY: [150, 224], mark: [32, 40], text: 28, roleY: 274, builtY: 312, phraseX: 111 },
+};
 const T = (cls, x, y, str, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(str)}</text>`;
 const tick = (x, y) => `<polyline class="tk" points="${x},${y} ${x + 6},${y + 6} ${x + 17},${y - 7}"/>`;
 
@@ -22,7 +27,7 @@ function tileCss(k) {
     track(`af${k}`, LOOP, flip("opacity:1", "opacity:0"), "opacity:1") + track(`bf${k}`, LOOP, flip("opacity:0", "opacity:1"), "opacity:0");
 }
 
-function tiles(t) {
+function tiles(t, { X, TW, TY }) {
   const box = (k, inner) => { const y = TY[k]; return `<g class="tile${k}"><rect class="tile" x="${X}" y="${y}" width="${TW}" height="${TH}" rx="18"/><rect class="tlh hl${k}" x="${X}" y="${y}" width="${TW}" height="${TH}" rx="18"/>${inner(y)}</g>`; };
   const L = X + 24, R = X + TW - 24;
   const bars = (y, cls) => `<g class="bars ${cls}">${[0, 1, 2, 3].map(i => `<rect x="${L + i * 8}" y="${y - 5 - i * 5}" width="5" height="${5 + i * 5}" rx="1.5"/>`).join("")}</g>`;
@@ -39,8 +44,8 @@ function tiles(t) {
       T("ts", L + 176, y + 46, "SEO score"));
 }
 
-export function renderHeader(t) {
-  const W = 1200, H = 440, BAND = 32; // a clear band under the card, before the intro text
+export function renderHeader(t, v = "wide") {
+  const Lo = LAYOUT[v], { W, H } = Lo, BAND = 32; // a clear band under the card, before the intro text
   const typeIn = RECENT.map((_, i) => {
     const a = (i / RECENT.length) * 100, b = a + 100 / RECENT.length;
     const on = a + 1, typed = a + 8, hold = b - 4;
@@ -48,9 +53,9 @@ export function renderHeader(t) {
       `.r${i}{animation:r${i} ${RECENT.length * 4}s steps(28,end) infinite both}`;
   }).join("");
   const css = fontFaces(["display", "body"]) +
-    `.bg{fill:${t.bg}}.name{font:800 92px/1 ${FAMILY.display};fill:${t.ink};letter-spacing:-2.6px}` +
-    `.role{font:400 34px ${FAMILY.body};fill:${t.inkDim}}.lead{font:400 34px ${FAMILY.body};fill:${t.ink}}` +
-    `.rec{font:400 34px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r0{opacity:1}` +
+    `.bg{fill:${t.bg}}.name{font:800 ${Lo.name}px/1 ${FAMILY.display};fill:${t.ink};letter-spacing:-2.6px}` +
+    `.role{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.inkDim}}.lead{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.ink}}` +
+    `.rec{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r0{opacity:1}` +
     `.mark rect{fill:${t.ink}}.mark path{fill:${t.bg}}.mark circle{fill:${t.blue}}` +
     `.tile{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.tlh{fill:none;stroke:${t.blue};stroke-width:2.5}` +
     `.tt{font:400 27px ${FAMILY.body};fill:${t.ink}}.ts{font:400 25px ${FAMILY.body};fill:${t.inkFaint}}.tn{font:800 46px ${FAMILY.display};letter-spacing:-1px}` +
@@ -64,12 +69,12 @@ export function renderHeader(t) {
     typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r0{opacity:1;clip-path:none}}`;
 
   const body = `<rect class="bg" width="${W}" height="${H}" rx="24"/>` +
-    `<g class="mark" transform="translate(72 64)"><rect width="44" height="44" rx="6"/><path transform="translate(5.5 36) scale(0.0425 -0.0425)" d="M33 0V152L355 514V526H43V660H531V495L220 145V134H544V0Z"/><circle cx="34.5" cy="31" r="4.8"/></g>` +
-    `<text class="name" x="68" y="214">Muhammad</text><text class="name" x="68" y="306">Zaman Khan</text>` +
-    `<text class="role" x="72" y="362">Software engineer in Lahore.</text>` +
-    `<text x="72" y="406"><tspan class="lead">I built </tspan></text>` +
-    RECENT.map((r, i) => `<text class="rec r${i}" x="168" y="406">${esc(r)}</text>`).join("") +
-    tiles(t);
+    `<g class="mark" transform="translate(${Lo.mark.join(" ")})"><rect width="44" height="44" rx="6"/><path transform="translate(5.5 36) scale(0.0425 -0.0425)" d="M33 0V152L355 514V526H43V660H531V495L220 145V134H544V0Z"/><circle cx="34.5" cy="31" r="4.8"/></g>` +
+    `<text class="name" x="${Lo.mark[0] - 4}" y="${Lo.nameY[0]}">Muhammad</text><text class="name" x="${Lo.mark[0] - 4}" y="${Lo.nameY[1]}">Zaman Khan</text>` +
+    `<text class="role" x="${Lo.mark[0]}" y="${Lo.roleY}">Software engineer in Lahore.</text>` +
+    `<text x="${Lo.mark[0]}" y="${Lo.builtY}"><tspan class="lead">I built </tspan></text>` +
+    RECENT.map((r, i) => `<text class="rec r${i}" x="${Lo.phraseX}" y="${Lo.builtY}">${esc(r)}</text>`).join("") +
+    tiles(t, Lo);
 
   return svgDoc({ width: W, height: H + BAND, title: "Muhammad Zaman Khan, software engineer in Lahore",
     desc: "Things he built, typed in turn: a ledger that can't drift, a CRM that works with no signal, an SEO tool that lives inside AI agents. Beside them, a tile for each: paid in £12.40, paid out £12.40, adds up; no signal, then back online with 3 jobs synced; an SEO score going from 49, Poor, to 86, Good.", css, body });

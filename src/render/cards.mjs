@@ -1,11 +1,11 @@
 // The six story cards (storyboard approved 8 Dec 2026). Each is a small drawing of the real product screen in
-// which one thing changes per beat. Built at 640 x 400 with no text under 23px, so a phone (358px) still reads
-// it at about 13px. Base styles are the last frame of each story.
+// which one thing changes per beat. The scene is drawn at 640 x 400 with no text under 23px. Two layouts:
+// "wide" (1200 x 440, desktop: title left, scene right, fills GitHub's 830px column) and "narrow" (640 wide,
+// phones: title on top, scene below, so text stays near 13px at 358px). Base styles are each story's last frame.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
 import { EASE, SPRING_S, track, vis, flashes, presses, scene } from "./motion.mjs";
 
-const W = 640, H = 400;
 const T = (cls, x, y, s, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(s)}</text>`;
 const G = (cls, inner) => `<g class="${cls}">${inner}</g>`;
 const tick = (x, y, cls = "tk") => `<polyline class="${cls}" points="${x},${y} ${x + 6},${y + 6} ${x + 17},${y - 7}"/>`;
@@ -16,9 +16,13 @@ const rule = (x1, x2, y) => `<line class="rule" x1="${x1}" y1="${y}" x2="${x2}" 
 /** Status at the right edge of a row: words ending at x, with an optional tick after them. */
 const status = (x, y, words, cls, withTick) => withTick ? T(`t ${cls}`, x - 30, y, words, "end") + tick(x - 18, y - 8, `tk ${cls}-s`) : T(`t ${cls}`, x, y, words, "end");
 
-function frame(t, { title, desc, body, css }) {
+function frame(t, v, { head, cue, title, desc, body, css }) {
+  const wide = v === "wide", W = wide ? 1200 : 640, H = wide ? 440 : 546;
+  const headSvg = wide
+    ? head.map((l, i) => T("ttl", 56, 176 + i * 62, l)).join("") + (cue ? T("cue", 58, 304, cue) : "")
+    : head.map((l, i) => T("ttl", 32, 72 + i * 54, l)).join("");
   const style = fontFaces(["display", "body", "mono"]) +
-    `.bg{fill:${t.bg}}.t{font:400 25px ${FAMILY.body};fill:${t.ink}}.sm{font:400 23px ${FAMILY.body};fill:${t.inkFaint}}` +
+    `.bg{fill:${t.bg}}.ttl{font:800 ${wide ? 52 : 46}px ${FAMILY.display};fill:${t.ink};letter-spacing:-1px}.cue{font:400 25px ${FAMILY.body};fill:${t.blue}}.t{font:400 25px ${FAMILY.body};fill:${t.ink}}.sm{font:400 23px ${FAMILY.body};fill:${t.inkFaint}}` +
     `.m{font:400 25px ${FAMILY.mono};fill:${t.ink}}.h{font:800 27px ${FAMILY.display};fill:${t.ink};letter-spacing:-.3px}` +
     `.big{font:800 56px ${FAMILY.display};letter-spacing:-1px;stroke:${t.bg};stroke-width:8px;paint-order:stroke}` +
     `.ok{fill:${t.ok}}.bad{fill:${t.bad}}.warn{fill:${t.warn}}.blue{fill:${t.blue}}.dim{fill:${t.inkDim}}.faint{fill:${t.inkFaint}}` +
@@ -29,12 +33,12 @@ function frame(t, { title, desc, body, css }) {
     `.tk,.xk{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.tk{stroke:${t.ok}}.xk{stroke:${t.bad}}.pont-s{stroke:${t.bg}}.ok-s{stroke:${t.ok}}` +
     `.bars rect{fill:${t.line2}}.bars.on rect{fill:${t.ok}}` +
     `.scene *,.scene{transform-box:fill-box;transform-origin:center}` + css;
-  return svgDoc({ width: W, height: H, title, desc, css: style,
-    body: `<rect class="bg" width="${W}" height="${H}" rx="24"/><g class="scene">${body}</g>` });
+  return svgDoc({ width: W, height: H + 20, title, desc, css: style, // 20px of air before the story text
+    body: `<rect class="bg" width="${W}" height="${H}" rx="24"/>${headSvg}<g transform="translate(${wide ? "548 20" : "0 146"})"><g class="scene">${body}</g></g>` });
 }
 
 // ---------------------------------------------------------------- SEO Supervisor
-function seo(t) {
+function seo(t, v) {
   const L = 12, CX = 140, CY = 232, R = 92;
   const at = s => { const a = Math.PI - (s / 100) * Math.PI; return [(CX + R * Math.cos(a)).toFixed(1), (CY - R * Math.sin(a)).toFixed(1)]; };
   const arc = (s0, s1, c) => `<path d="M${at(s0)} A${R} ${R} 0 0 1 ${at(s1)}" style="fill:none;stroke:${t[c]};stroke-width:16"/>`;
@@ -67,12 +71,12 @@ function seo(t) {
     vis("a1", L, 3.4, 4.7, { from: "opacity:0", to: "opacity:1" }) + vis("b1", L, 4.85, null, { from: "opacity:0;transform:translateX(8px)" }) +
     vis("a2", L, 3.48, 5.3, { from: "opacity:0", to: "opacity:1" }) + vis("b2", L, 5.45, 7.2, { from: "opacity:0;transform:translateX(8px)" }) +
     vis("c2", L, 7.4, null, { from: "opacity:0;transform:translateX(8px)" });
-  return frame(t, { body, css, title: "SEO Supervisor fixing a site's Google problems",
+  return frame(t, v, { head: ["SEO","Supervisor"], cue: "Open source on GitHub", body, css, title: "SEO Supervisor fixing a site's Google problems",
     desc: "In a coding agent, /seo-audit checks 1,240 pages of the sample site. The score needle lands on 49, Poor: 2 problems hold the site back. The agent fixes the home page hidden from Google and the score rises to 59; the 80 near-identical town pages wait for the owner's yes, then are fixed too, and the score lands on 86, Good." });
 }
 
 // ---------------------------------------------------------------- Delivery ledger
-function delivery(t) {
+function delivery(t, v) {
   const L = 12;
   const body =
     `<rect class="phone" x="36" y="24" width="220" height="352" rx="30"/>` + rule(116, 176, 46) +
@@ -87,12 +91,12 @@ function delivery(t) {
   const css = scene(L) + presses("btn", L, [1.6]) + vis("pa", L, 0, 1.95, { from: "opacity:1", to: "opacity:1" }) + vis("pb", L, 2.0, null, { from: "opacity:0;transform:scale(.96)" }) +
     vis("l1", L, 2.6) + vis("l2", L, 3.2) + vis("l3", L, 3.8) + vis("tot", L, 4.7) + vis("sub", L, 5.0) +
     vis("d0", L, 0, 5.7, { from: "opacity:1", to: "opacity:1", out: "opacity:0;transform:translateY(-10px)" }) + vis("d1", L, 5.8, null, { from: "opacity:0;transform:translateY(10px)" });
-  return frame(t, { body, css, title: "Delivery payments that add up to the penny",
+  return frame(t, v, { head: ["Money that","can’t drift"], cue: "Case study on zamankhan.dev", body, css, title: "Delivery payments that add up to the penny",
     desc: "A rider taps Mark delivered on order 1042. The example order's £12.40 splits into £9.30 for the rider and £3.10 for the platform, a tick says it adds up to the penny, and the rider's day total rises from £46.50 to £55.80." });
 }
 
 // ---------------------------------------------------------------- CRM with no signal
-function crm(t) {
+function crm(t, v) {
   const L = 12;
   const bars = cls => `<g class="bars ${cls}">${[0, 1, 2, 3].map(i => `<rect x="${48 + i * 9}" y="${74 - 6 - i * 5}" width="5" height="${6 + i * 5}" rx="1.5"/>`).join("")}</g>`;
   const rows = ["Gutter repair, 14 Oak St", "Roof leak, 3 Mill Lane", "Quote, 9 Park Ave"];
@@ -109,12 +113,12 @@ function crm(t) {
     vis("na", L, 0, 5.2, { from: "opacity:1", to: "opacity:1" }) + vis("nb", L, 5.35, null, { from: "opacity:0" }) +
     [0, 1, 2].map(i => vis(`k${i}`, L, 6.0 + i * 0.4, null, { from: "opacity:0;transform:scale(.8)" })).join("") +
     vis("o0", L, 0, 7.0, { from: "opacity:1", to: "opacity:1" }) + vis("o3", L, 7.15, null, { from: "opacity:0;transform:scale(.94)" }) + vis("ohl", L, 7.15, null, { from: "opacity:0" });
-  return frame(t, { body, css, title: "A CRM that keeps working with no signal",
+  return frame(t, v, { head: ["A CRM that works","with no signal"], cue: "Case study on zamankhan.dev", body, css, title: "A CRM that keeps working with no signal",
     desc: "On a phone with no signal, a contractor adds three jobs: gutter repair, roof leak, a quote. Each is saved on the phone. The signal comes back, each job ticks across, and the office panel goes from 0 to 3 new jobs. Nothing lost." });
 }
 
 // ---------------------------------------------------------------- AI pipeline
-function ai(t) {
+function ai(t, v) {
   const L = 13;
   const runs = [[0, "bad", 0.3, 1.25], [1, "bad", 1.3, 2.25], [2, "bad", 2.3, 3.25], [3, "bad", 3.3, 4.6], [0, "faint", 4.8, 7.3], [1, "faint", 7.4, null]];
   const steps = [["Research", 24, 170], ["Write", 206, 150], ["Second AI check", 368, 248]];
@@ -134,12 +138,12 @@ function ai(t) {
     presses("save", L, [1.0, 2.0, 3.0, 5.4, 6.2]) + flashes("rw", L, [[1.1, 1.8], [2.1, 2.8], [3.1, 4.4]]) + flashes("sv", L, [[5.5, 6.0], [6.3, 6.9]]) +
     vis("gen", L, 4.95, null, { from: "opacity:0;transform:translateX(12px)" }) + presses("gp", L, [7.0]) +
     [0, 1, 2].map(i => vis(`st${i}`, L, 7.35 + i * 0.6)).join("") + vis("dr", L, 9.3, null, { from: "opacity:0;transform:translateY(14px)", d: 0.5 });
-  return frame(t, { body, css, title: "AI that only runs when an editor asks",
+  return frame(t, v, { head: ["AI that spends","money on purpose"], cue: "Case study on zamankhan.dev", body, css, title: "AI that only runs when an editor asks",
     desc: "Before: every Save made the AI rewrite the case study, and the count of AI runs climbs to 3. Now: Save just saves and the count stays at 0. One press of Write draft with AI runs once, through research, writing and a second AI check, and the draft waits for an editor to approve. About 8 cents a draft." });
 }
 
 // ---------------------------------------------------------------- Schools
-function schools(t) {
+function schools(t, v) {
   const L = 11;
   const counts = [[0, 0.3, 1.75], [18, 1.8, 2.55], [39, 2.6, 3.35], [61, 3.4, null]];
   const list = [["School 14", 1.8], ["School 27", 2.6], ["School 31", null], ["School 52", 3.4]];
@@ -156,12 +160,12 @@ function schools(t) {
     counts.map(([, on, off], i) => vis(`q${i}`, L, on, off, { from: "opacity:0;transform:translateY(6px)", d: 0.2 })).join("") +
     list.map(([, done], i) => done ? vis(`w${i}`, L, 0, done, { from: "opacity:1", to: "opacity:1", d: 0.01 }) + vis(`y${i}`, L, done + 0.1, null, { from: "opacity:0;transform:translateX(8px)" }) : "").join("") +
     presses("rm", L, [7.0]) + vis("ra", L, 0, 7.3, { from: "opacity:1", to: "opacity:1" }) + vis("rb", L, 7.4, null, { from: "opacity:0;transform:translateX(8px)" });
-  return frame(t, { body, css, title: "Head office sees which schools have reported",
+  return frame(t, v, { head: ["73 schools,","one monthly list"], cue: "Case study on zamankhan.dev", body, css, title: "Head office sees which schools have reported",
     desc: "March reports: the count climbs from 0 to 61 of 73 as schools 14, 27 and 52 send all 8 reports. Then the list narrows to the 12 schools not reported yet, and head office reminds School 31." });
 }
 
 // ---------------------------------------------------------------- Towing pages
-function towing(t) {
+function towing(t, v) {
   const L = 12;
   const towns = [["Fairview", null], ["Lakeside", null], ["Elm Creek", "week 2"], ["Hillcrest", "week 3"]];
   const body =
@@ -178,7 +182,7 @@ function towing(t) {
     vis("wk2", L, 0, 4.3, { from: "opacity:1", to: "opacity:1" }) + vis("lv2", L, 4.45, null, { from: "opacity:0;transform:translateX(8px)" }) +
     vis("wk3", L, 0, 4.7, { from: "opacity:1", to: "opacity:1" }) + vis("lv3", L, 4.85, null, { from: "opacity:0;transform:translateX(8px)" }) +
     vis("gg", L, 5.4) + track("lst", L, [[0, "opacity:1"], [6.8, "opacity:1", EASE.out], [7.3, "opacity:.28"]], "opacity:.28") + vis("call", L, 6.8, null, { from: "opacity:0;transform:translateY(24px)", d: 0.55 });
-  return frame(t, { body, css, title: "Town pages released at Google's pace",
+  return frame(t, v, { head: ["Pages released","at Google’s pace"], cue: "Case study on zamankhan.dev", body, css, title: "Town pages released at Google's pace",
     desc: "Release week 1 of 25: Fairview and Lakeside are live, Elm Creek and Hillcrest wait for weeks 2 and 3. By week 9, 38 pages are live and Google keeps indexing them. Then a call comes in: found you on Google, towing in Hillcrest." });
 }
 

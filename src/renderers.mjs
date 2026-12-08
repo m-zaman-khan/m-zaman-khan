@@ -5,13 +5,20 @@ import { CARDS } from "./render/cards.mjs";
 import { renderStack } from "./render/stack.mjs";
 
 export const RENDERERS = {
-  header: t => renderHeader(t),
+  header: t => renderHeader(t, "wide"),
+  "header-m": t => renderHeader(t, "narrow"),
   activity: (t, ctx) => renderActivity(t, ctx.days),
-  seo: t => CARDS.seo(t),
-  "work-delivery": t => CARDS.delivery(t),
-  "work-trade": t => CARDS.crm(t),
-  "work-ai": t => CARDS.ai(t),
-  "work-schools": t => CARDS.schools(t),
-  "work-towing": t => CARDS.towing(t),
+  seo: t => CARDS.seo(t, "wide"),
+  "seo-m": t => CARDS.seo(t, "narrow"),
+  "work-delivery": t => CARDS.delivery(t, "wide"),
+  "work-delivery-m": t => CARDS.delivery(t, "narrow"),
+  "work-trade": t => CARDS.crm(t, "wide"),
+  "work-trade-m": t => CARDS.crm(t, "narrow"),
+  "work-ai": t => CARDS.ai(t, "wide"),
+  "work-ai-m": t => CARDS.ai(t, "narrow"),
+  "work-schools": t => CARDS.schools(t, "wide"),
+  "work-schools-m": t => CARDS.schools(t, "narrow"),
+  "work-towing": t => CARDS.towing(t, "wide"),
+  "work-towing-m": t => CARDS.towing(t, "narrow"),
   stack: t => renderStack(t),
 };

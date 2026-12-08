@@ -1,7 +1,9 @@
 <a href="https://zamankhan.dev">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img alt="Muhammad Zaman Khan, software engineer in Lahore. He built a ledger that can’t drift, a CRM that works with no signal, an SEO tool that lives inside AI agents." src="assets/header-light.svg" width="100%">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/header-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/header-m-dark.svg">
+  <img alt="Muhammad Zaman Khan, software engineer in Lahore. He built a ledger that can’t drift, a CRM that works with no signal, an SEO tool that lives inside AI agents." src="assets/header-m-light.svg" width="100%">
 </picture>
 </a>
 
@@ -11,12 +13,12 @@ Most of my work is for clients, so the code is private. Below is what I’ve bui
 
 ## Open source
 
-### SEO Supervisor
-
 <a href="https://github.com/m-zaman-khan/seo-supervisor">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/seo-dark.svg">
-  <img alt="SEO Supervisor in a coding agent: /seo-audit checks a sample site of 1,240 pages, the score lands on 49, Poor, the agent fixes the home page hidden from Google (59), and after the owner's yes the near-identical town pages are fixed too: 86, Good." src="assets/seo-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/seo-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/seo-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/seo-m-dark.svg">
+  <img alt="SEO Supervisor in a coding agent: /seo-audit checks a sample site of 1,240 pages, the score lands on 49, Poor, the agent fixes the home page hidden from Google (59), and after the owner's yes the near-identical town pages are fixed too: 86, Good." src="assets/seo-m-light.svg" width="100%">
 </picture>
 </a>
 
@@ -32,60 +34,60 @@ Then run `/seo-audit` in Claude Code, Cursor, Codex or one of 18 other agents. S
 
 ## Selected work
 
-### Money that can’t drift
-
 <a href="https://zamankhan.dev/projects/last-mile-delivery-platform">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/work-delivery-dark.svg">
-  <img alt="A rider taps Mark delivered; the example order's £12.40 splits into £9.30 for the rider and £3.10 for the platform, adds up to the penny, and the rider's day total rises by exactly £9.30." src="assets/work-delivery-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-delivery-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/work-delivery-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-delivery-m-dark.svg">
+  <img alt="A rider taps Mark delivered; the example order's £12.40 splits into £9.30 for the rider and £3.10 for the platform, adds up to the penny, and the rider's day total rises by exactly £9.30." src="assets/work-delivery-m-light.svg" width="100%">
 </picture>
 </a>
 
 **A delivery platform for a UK startup**, built largely on my own. React, React Native, Supabase, Postgres.
 Five apps move money and share one database, so I put the rules in the database instead of trusting every app to get them right. A balance is the sum of a ledger that refuses any entry that doesn’t add up, so every payout matches to the penny. Row-level security decides what each franchise can see, so a missed check in an app returns nothing instead of someone else’s customers. The rider app saves each action on the phone first, so a dropped signal never loses a pickup.
 
-### A CRM that works with no signal
-
 <a href="https://zamankhan.dev/projects/trade-contractor-seo-platform">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/work-trade-dark.svg">
-  <img alt="With no signal, a contractor adds three jobs, each saved on the phone. When the signal returns each job ticks across and the office sees 3 new jobs. Nothing lost." src="assets/work-trade-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-trade-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/work-trade-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-trade-m-dark.svg">
+  <img alt="With no signal, a contractor adds three jobs, each saved on the phone. When the signal returns each job ticks across and the office sees 3 new jobs. Nothing lost." src="assets/work-trade-m-light.svg" width="100%">
 </picture>
 </a>
 
 **An SEO and lead platform for US trade contractors**, built from scratch on my own. Next.js, Strapi, Prisma, Postgres.
 Google now shows it over a million times a month. Its free CRM runs in the browser first, on the same code as the server, so a contractor can use it on a job site with no signal and no account, and nothing is lost when they sign up. When template pages got too heavy for phones, I made each page load only its own builder. That cut about 2.2 MB of JavaScript to 0.5 MB.
 
-### AI that spends money on purpose
-
 <a href="https://zamankhan.dev/projects/talent-platform-ai-content">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/work-ai-dark.svg">
-  <img alt="Before, every Save made the AI rewrite the page. Now Save just saves; one press of Write draft with AI runs once through research, writing and a second AI check, and the draft waits for an editor." src="assets/work-ai-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-ai-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/work-ai-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-ai-m-dark.svg">
+  <img alt="Before, every Save made the AI rewrite the page. Now Save just saves; one press of Write draft with AI runs once through research, writing and a second AI check, and the draft waits for an editor." src="assets/work-ai-m-light.svg" width="100%">
 </picture>
 </a>
 
 **Content pipelines for Softaims’ developer-hiring platform.** Next.js, Strapi, OpenAI Batch API.
 AI rewrote a case study every time an editor saved, and editors save constantly. I moved generation behind a button, ran the writing and an independent AI review as batch jobs at half the price, and made every draft wait for an editor. The same design now drafts blog posts for about 8 cents each in testing.
 
-### 73 schools, one monthly list
-
 <a href="https://zamankhan.dev/projects/academia-connect">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/work-schools-dark.svg">
-  <img alt="Head office's March list fills as schools send all 8 reports, then narrows to the 12 not reported yet, and one gets a reminder." src="assets/work-schools-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-schools-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/work-schools-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-schools-m-dark.svg">
+  <img alt="Head office's March list fills as schools send all 8 reports, then narrows to the 12 not reported yet, and one gets a reminder." src="assets/work-schools-m-light.svg" width="100%">
 </picture>
 </a>
 
 **A school platform for 73 schools and 50,000+ students.** React, React Native, Supabase.
 I led the team of three and took the requirements straight from the Fund’s director. Head office needed to know which schools had sent their monthly reports, so each school sends all eight together, built from its live records, and head office sees one list of who has reported and who hasn’t. It won 1st place as our final-year project.
 
-### Pages released at Google’s pace
-
 <a href="https://zamankhan.dev/projects/local-business-seo-sites">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/work-towing-dark.svg">
-  <img alt="Town pages go live week by week, Google keeps indexing them, and a call comes in: found you on Google, towing in Hillcrest." src="assets/work-towing-light.svg" width="640">
+  <source media="(min-width: 701px) and (prefers-color-scheme: dark)" srcset="assets/work-towing-dark.svg">
+  <source media="(min-width: 701px)" srcset="assets/work-towing-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/work-towing-m-dark.svg">
+  <img alt="Town pages go live week by week, Google keeps indexing them, and a call comes in: found you on Google, towing in Hillcrest." src="assets/work-towing-m-light.svg" width="100%">
 </picture>
 </a>
 
