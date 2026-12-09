@@ -1,6 +1,6 @@
 // The year, from both accounts: 53 weekly columns whose height is the week's activity, each stacked work (full
-// accent, at the base) under personal (a lighter step of the same hue). It marks the busiest month, the longest
-// run and this week, rises once and holds still. The sentence that reads it lives in README.md as real text.
+// accent, at the base) under personal (a lighter step of the same hue). It marks the busiest month and the
+// longest run, rises once and holds still. The sentence that reads it lives in README.md as real text.
 // "wide" fills GitHub's desktop column; "narrow" is drawn for phones, with nothing under 26 units.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
@@ -58,8 +58,6 @@ export function renderActivity(t, days, v = "wide") {
     run = `<path class="br" d="M${r1(a)} ${y - 8}V${y}H${r1(b)}V${y - 8}"/>` + T("lab", r1(mid), L.runY, label, "middle");
   }
 
-  // this week: a still dot over the newest column
-  const now = `<circle class="now" cx="${r1(colX(52) + L.bar / 2)}" cy="${r1(L.base - hs[52] - (L.text * 0.6))}" r="${v === "wide" ? 5 : 6}"/>`;
   const key = (y, cls, label) => `<rect class="${cls}" x="${L.x0}" y="${y - L.text * 0.72}" width="${L.text * 0.8}" height="${L.text * 0.8}" rx="3"/>` + T("lab", L.x0 + L.text * 1.25, y, label);
 
   const style = fontFaces(["body"]) +
@@ -69,7 +67,7 @@ export function renderActivity(t, days, v = "wide") {
     `.ann{animation:fade .5s cubic-bezier(.23,1,.32,1) 1.1s both}@keyframes fade{from{opacity:0}to{opacity:1}}` + css;
   const body = `<rect class="bg" width="${L.W}" height="${L.H}" rx="24"/>` +
     `<g class="ann">${key(L.keyY[0], "wk", "work account")}${key(L.keyY[1], "ps", "personal account")}</g>` +
-    cols + `<g class="ann">${busiest}${run}${now}</g>` + ticks;
+    cols + `<g class="ann">${busiest}${run}</g>` + ticks;
   return svgDoc({ width: L.W, height: L.H, title: "A year of GitHub activity, work and personal accounts",
     desc: `${yearSentence(days)} Drawn as 53 weekly columns, each split into the work account at the base and the personal account on top.`, css: style, body });
 }

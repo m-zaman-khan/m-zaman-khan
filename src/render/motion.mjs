@@ -43,5 +43,6 @@ export function presses(cls, loop, times) {
   return track(cls, loop, stops, "transform:none");
 }
 
-/** The whole scene fades in at the start and out at the end, so every reset happens unseen. */
-export const scene = loop => track("scene", loop, [[0, "opacity:0"], [0.1, "opacity:0", EASE.out], [0.5, "opacity:1"], [loop - 0.7, "opacity:1", EASE.out], [loop - 0.1, "opacity:0"]], "opacity:1");
+/** The whole scene fades in at the start of each play; it never fades out, so the last play ends on its payoff
+ * and the rest after it is seamless. */
+export const scene = loop => track("scene", loop, [[0, "opacity:0"], [0.1, "opacity:0", EASE.out], [0.5, "opacity:1"], [loop, "opacity:1"]], "opacity:1");

@@ -41,7 +41,7 @@ export function renderStack(t, v = "wide") {
     }
     const h = cy + L.chipH + L.bandPad - y;
     const labelY = L.labelW ? y + L.bandPad + L.chipH / 2 + L.label * 0.35 : y + L.bandPad + L.label * 0.8;
-    body += `<g class="layer l${k}"><rect class="${base ? "band base" : "band"}" x="${L.pad}" y="${y}" width="${L.W - 2 * L.pad}" height="${h}" rx="18"/>` +
+    body += `<g class="layer l${k}">${k ? `<line class="${base ? "div base" : "div"}" x1="${L.pad}" y1="${y - L.bandGap / 2}" x2="${L.W - L.pad}" y2="${y - L.bandGap / 2}"/>` : ""}` +
       `<text class="lab" x="${L.pad + L.bandPad + 6}" y="${labelY}">${esc(name)}</text>${chips}</g>`;
     // the data layer lands first and the screens last: the product is built from the base up
     const order = k === LAYERS.length - 1 ? 0 : LAYERS.length - 1 - k;
@@ -50,7 +50,7 @@ export function renderStack(t, v = "wide") {
   });
   const H = y - L.bandGap + L.pad;
   const style = fontFaces(["body"]) +
-    `.bg{fill:${t.bg}}.band{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.band.base{fill:none;stroke-dasharray:6 6}` +
+    `.bg{fill:${t.bg}}.div{stroke:${t.line2};stroke-width:1.5}.div.base{stroke-dasharray:6 6}` +
     `.chip{fill:${t.bg};stroke:${t.line2};stroke-width:1.5}.mark{fill:${t.ink}}` +
     `.lab{font:400 ${L.label}px ${FAMILY.body};fill:${t.inkFaint}}.name{font:400 ${L.chip}px ${FAMILY.body};fill:${t.ink}}` +
     `.layer{transform-box:fill-box;transform-origin:50% 100%;animation:settle .55s cubic-bezier(.23,1,.32,1) both}` +

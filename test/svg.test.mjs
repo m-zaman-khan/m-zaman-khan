@@ -41,5 +41,13 @@ test("text is escaped and themes carry every token", () => {
   for (const t of Object.values(THEMES))
     for (const k of ["bg", "bg2", "line", "line2", "ink", "inkDim", "inkFaint", "blue"]) assert.match(t[k], /^#[0-9a-f]{6}$/);
   assert.equal(THEMES.light.blue, "#4a54d8");
-  assert.equal(THEMES.dark.blue, "#7b86ff");
+  // the owner chose (9 Dec 2026) a softer dark blue for the profile than the site's #7b86ff: same hue, no glow
+  assert.equal(THEMES.dark.blue, "#8189e0");
+});
+
+test("no accent is saturated past 80%, in either theme (design-taste colour rule)", () => {
+  const sat = hex => { const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => v / 255);
+    const mx = Math.max(...c), mn = Math.min(...c), l = (mx + mn) / 2; return mx === mn ? 0 : (mx - mn) / (1 - Math.abs(2 * l - 1)); };
+  for (const [name, t] of Object.entries(THEMES))
+    for (const k of ["blue", "blueSoft", "ok", "bad", "warn", "gold", "lime"]) assert.ok(sat(t[k]) < 0.8, `${name}.${k} ${t[k]} is ${Math.round(sat(t[k]) * 100)}% saturated`);
 });

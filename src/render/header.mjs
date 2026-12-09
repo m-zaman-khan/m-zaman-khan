@@ -1,15 +1,16 @@
-// The header: his name, what he is, and three things he built, typed in turn. Beside them, three live tiles
-// from the real work; the tile for the phrase being typed lights up and plays its moment. "wide" (desktop) puts
+// The header: his name, what he is, and three things he built, typed in turn, ending on what ties them together.
+// Beside them, three labelled tiles from the real work; the tile for the phrase being typed lights up and plays
+// its moment, and all three stay lit at the end. "wide" (desktop) puts
 // the tiles beside the name; "narrow" (phones) stacks them under it, so their words stay readable.
 import { svgDoc, esc } from "../svg.mjs";
 import { fontFaces, FAMILY } from "../fonts.mjs";
 import { EASE, SPRING_S, track } from "./motion.mjs";
 
-const RECENT = ["a ledger that can’t drift.", "a CRM that works with no signal.", "an SEO tool that lives inside AI agents."];
+const RECENT = ["a ledger that can’t drift.", "a CRM that works with no signal.", "an SEO tool that lives inside AI agents.", "whole products, end to end."];
 const LOOP = 12, TH = 104;
 const LAYOUT = {
-  wide: { W: 1200, H: 440, X: 790, TW: 360, TY: [36, 168, 300], name: 92, nameY: [214, 306], mark: [72, 64], text: 34, roleY: 362, builtY: 406, phraseX: 168 },
-  narrow: { W: 640, H: 700, X: 32, TW: 576, TY: [338, 456, 574], name: 72, nameY: [150, 224], mark: [32, 40], text: 28, roleY: 274, builtY: 312, phraseX: 111 },
+  wide: { W: 1200, H: 440, X: 790, TW: 360, TY: [36, 168, 300], name: 80, nameY: [204, 288], mark: [72, 64], text: 32, roleY: 362, builtY: 406, phraseX: 161 },
+  narrow: { W: 640, H: 700, X: 32, TW: 576, TY: [338, 456, 574], name: 64, nameY: [146, 212], mark: [32, 40], text: 28, roleY: 274, builtY: 312, phraseX: 111 },
 };
 const T = (cls, x, y, str, a) => `<text class="${cls}" x="${x}" y="${y}"${a ? ` text-anchor="${a}"` : ""}>${esc(str)}</text>`;
 const tick = (x, y) => `<polyline class="tk" points="${x},${y} ${x + 6},${y + 6} ${x + 17},${y - 7}"/>`;
@@ -33,13 +34,15 @@ function tiles(t, { X, TW, TY }) {
   const pt = s => { const ang = Math.PI - (s / 100) * Math.PI; return `${(CX + R0 * Math.cos(ang)).toFixed(1)},${(0 - R0 * Math.sin(ang)).toFixed(1)}`; };
   const bands = [[0, 39, "bad"], [40, 59, "warn"], [60, 74, "gold"], [75, 89, "lime"], [90, 100, "ok"]]
     .map(([a, b, c]) => `<path d="M${pt(a + 1.2)} A${R0} ${R0} 0 0 1 ${pt(b - 0.2)}" style="fill:none;stroke:${t[c]};stroke-width:8"/>`).join("");
-  return box(0, y => T("tt", L, y + 44, "£12.40 in, £12.40 out") +
-      `<g class="bf0">${T("ts", L, y + 82, "checking…")}</g><g class="af0">${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "Adds up to the penny")}</g>`) +
-    box(1, y => `<g class="bf1">${bars(y + 44, "")}${T("ts", L + 44, y + 44, "No signal")}${T("ts", L, y + 82, "3 jobs saved on the phone")}</g>` +
-      `<g class="af1">${bars(y + 44, "on")}${T("tt ok", L + 44, y + 44, "Back online")}${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "3 jobs synced")}</g>`) +
+  // each tile says what it is on its first line, so the final frame explains itself
+  return box(0, y => T("ts", L, y + 44, "Delivery payouts") +
+      `<g class="bf0">${T("ts", L, y + 82, "£12.40 in, checking…")}</g><g class="af0">${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "Adds up to the penny")}</g>`) +
+    box(1, y => T("ts", L, y + 44, "Offline CRM") +
+      `<g class="bf1">${bars(y + 82, "")}${T("ts", L + 44, y + 82, "No signal, 3 saved")}</g>` +
+      `<g class="af1">${bars(y + 82, "on")}${T("tt ok", L + 44, y + 82, "Back online, 3 synced")}</g>`) +
     box(2, y => `<g transform="translate(0 ${y + 82})">${bands}<line class="ndl" x1="${CX - 28}" y1="0" x2="${CX}" y2="0"/><circle cx="${CX}" cy="0" r="4.5" style="fill:${t.ink}"/></g>` +
       `<g class="bf2">${T("tn warn", L + 96, y + 80, "49")}${T("ts warn", L + 176, y + 82, "Poor")}</g><g class="af2">${T("tn ok", L + 96, y + 80, "86")}${T("tt ok", L + 176, y + 82, "Good")}</g>` +
-      T("ts", L + 176, y + 46, "SEO score"));
+      T("ts", L + 176, y + 46, "SEO tool"));
 }
 
 export function renderHeader(t, v = "wide") {
@@ -55,7 +58,7 @@ export function renderHeader(t, v = "wide") {
   const css = fontFaces(["display", "body"]) +
     `.bg{fill:${t.bg}}.name{font:800 ${Lo.name}px/1 ${FAMILY.display};fill:${t.ink};letter-spacing:-2.6px}` +
     `.role{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.inkDim}}.lead{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.ink}}` +
-    `.rec{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r2{opacity:1}` +
+    `.rec{font:400 ${Lo.text}px ${FAMILY.body};fill:${t.blue}}.rec{opacity:0}.r3{opacity:1}` +
     `.mark rect{fill:${t.ink}}.mark path{fill:${t.bg}}.mark circle{fill:${t.blue}}` +
     `.tile{fill:${t.bg2};stroke:${t.line2};stroke-width:1.5}.tlh{fill:none;stroke:${t.blue};stroke-width:2.5}` +
     `.tt{font:400 27px ${FAMILY.body};fill:${t.ink}}.ts{font:400 26px ${FAMILY.body};fill:${t.inkFaint}}.tn{font:800 46px ${FAMILY.display};letter-spacing:-1px}` +
@@ -65,7 +68,7 @@ export function renderHeader(t, v = "wide") {
     [0, 1, 2].map(tileCss).join("") +
     // the SEO tile's needle: waits at 49, then springs to 86 with the flip
     track("ndl", LOOP, [[0, "transform:rotate(88.2deg)"], [9.0, "transform:rotate(88.2deg)", EASE.spring], [9.0 + SPRING_S, "transform:rotate(154.8deg)"], [LOOP, "transform:rotate(154.8deg)"]], "transform:rotate(154.8deg)", 1) +
-    typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r2{opacity:1;clip-path:none}}`;
+    typeIn + `@media (prefers-reduced-motion: reduce){.rec{opacity:0}.r3{opacity:1;clip-path:none}}`;
 
   const body = `<rect class="bg" width="${W}" height="${H}" rx="24"/>` +
     `<g class="mark" transform="translate(${Lo.mark.join(" ")})"><rect width="44" height="44" rx="6"/><path transform="translate(5.5 36) scale(0.0425 -0.0425)" d="M33 0V152L355 514V526H43V660H531V495L220 145V134H544V0Z"/><circle cx="34.5" cy="31" r="4.8"/></g>` +
@@ -76,5 +79,5 @@ export function renderHeader(t, v = "wide") {
     tiles(t, Lo);
 
   return svgDoc({ width: W, height: H + BAND, title: "Muhammad Zaman Khan, software engineer in Lahore",
-    desc: "Things he built, typed in turn: a ledger that can't drift, a CRM that works with no signal, an SEO tool that lives inside AI agents. Beside them, a tile for each: paid in £12.40, paid out £12.40, adds up; no signal, then back online with 3 jobs synced; an SEO score going from 49, Poor, to 86, Good.", css, body });
+    desc: "Things he built, typed in turn: a ledger that can't drift, a CRM that works with no signal, an SEO tool that lives inside AI agents; then whole products, end to end. Beside them, a labelled tile for each: delivery payouts that add up to the penny; an offline CRM back online with 3 jobs synced; an SEO tool's score going from 49, Poor, to 86, Good.", css, body });
 }

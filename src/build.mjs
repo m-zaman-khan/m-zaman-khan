@@ -40,7 +40,8 @@ export async function build({ only, live = false, fixture = FIXTURE, outDir = jo
   // the year's sentence is real README text (it reads at any width, in any theme), rewritten with the picture
   if (names.includes("activity") && existsSync(readme)) {
     const text = readFileSync(readme, "utf8"), m = text.match(/(<!--YEAR:START-->\n)[\s\S]*?(\n<!--YEAR:END-->)/);
-    if (m) writeFileSync(readme, text.replace(m[0], m[1] + yearSentence(days) + m[2]));
+    const when = new Date(live ? Date.now() : Date.parse(JSON.parse(readFileSync(fixture, "utf8")).fetched)).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    if (m) writeFileSync(readme, text.replace(m[0], `${m[1]}${yearSentence(days)} Updated ${when}.${m[2]}`));
   }
   return files.map(([f]) => f);
 }
