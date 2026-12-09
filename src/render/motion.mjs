@@ -43,6 +43,6 @@ export function presses(cls, loop, times) {
   return track(cls, loop, stops, "transform:none");
 }
 
-/** The whole scene fades in at the start of each play; it never fades out, so the last play ends on its payoff
- * and the rest after it is seamless. */
-export const scene = loop => track("scene", loop, [[0, "opacity:0"], [0.1, "opacity:0", EASE.out], [0.5, "opacity:1"], [loop, "opacity:1"]], "opacity:1");
+/** The whole scene fades in at once at the start of each play and dips out just before the next, so the jump
+ * back to the first frame is never seen and the replay reads as a replay. */
+export const scene = loop => track("scene", loop, [[0, "opacity:0", EASE.out], [0.3, "opacity:1"], [loop - 0.35, "opacity:1", EASE.out], [loop, "opacity:0"]], "opacity:1");

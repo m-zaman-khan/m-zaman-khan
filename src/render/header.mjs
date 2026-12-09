@@ -7,7 +7,7 @@ import { fontFaces, FAMILY } from "../fonts.mjs";
 import { EASE, track } from "./motion.mjs";
 
 const RECENT = ["a ledger that can’t drift.", "a CRM that works with no signal.", "an SEO tool that lives inside AI agents.", "whole products, end to end."];
-const LOOP = 12, TH = 104;
+const PER = 3, LOOP = 3 * PER, TH = 104; // seconds a phrase; the tiles' sequence
 const LAYOUT = {
   wide: { W: 1200, H: 440, X: 790, TW: 360, TY: [36, 168, 300], name: 78, nameY: [204, 286], mark: [72, 64], text: 32, roleY: 362, builtY: 406, phraseX: 161 },
   narrow: { W: 640, H: 700, X: 32, TW: 576, TY: [338, 456, 574], name: 61, nameY: [146, 210], mark: [32, 40], text: 28, roleY: 274, builtY: 312, phraseX: 111 },
@@ -18,9 +18,9 @@ const tick = (x, y) => `<polyline class="tk" points="${x},${y} ${x + 6},${y + 6}
 /** Tile k lights when phrase k is typed and stays lit; it flips from its before to its after state a second in.
  * The whole sequence plays once and holds its last frame. */
 function tileCss(k) {
-  const a = 4 * k, on = "opacity:1", dim = "opacity:.42";
+  const a = PER * k, on = "opacity:1", dim = "opacity:.42";
   const lit = [[0, dim], [Math.max(a - 0.2, 0.01), dim, EASE.out], [a + 0.3, on], [LOOP, on]];
-  const hl = [[0, "opacity:0"], [Math.max(a - 0.2, 0.01), "opacity:0", EASE.out], [a + 0.3, "opacity:1"], [a + 3.8, "opacity:1", EASE.out], [Math.min(a + 4.2, LOOP), "opacity:0"], [LOOP, "opacity:0"]];
+  const hl = [[0, "opacity:0"], [Math.max(a - 0.2, 0.01), "opacity:0", EASE.out], [a + 0.3, "opacity:1"], [a + PER - 0.2, "opacity:1", EASE.out], [Math.min(a + PER + 0.2, LOOP), "opacity:0"], [LOOP, "opacity:0"]];
   const flip = (show, hide) => [[0, hide], [a + 1.0, hide, EASE.out], [a + 1.35, show], [LOOP, show]];
   return track(`tile${k}`, LOOP, lit, on, 1) + track(`hl${k}`, LOOP, hl, "opacity:0", 1) +
     track(`af${k}`, LOOP, flip("opacity:1", "opacity:0"), "opacity:1", 1) + track(`bf${k}`, LOOP, flip("opacity:0", "opacity:1"), "opacity:0", 1);
@@ -49,7 +49,7 @@ export function renderHeader(t, v = "wide") {
     const up = "opacity:0;transform:translateY(12px)", on1 = "opacity:1;transform:none", gone = "opacity:0;transform:translateY(-8px)";
     return `@keyframes r${i}{0%,${on.toFixed(1)}%{${up}}${(on + 3).toFixed(1)}%${last ? "" : `,${hold.toFixed(1)}%`}{${on1}}` +
       (last ? `100%{${on1}}}` : `${(hold + 2).toFixed(1)}%,100%{${gone}}}`) +
-      `.r${i}{animation:r${i} ${RECENT.length * 4}s cubic-bezier(.16,1,.3,1) 1 both}`;
+      `.r${i}{animation:r${i} ${RECENT.length * PER}s cubic-bezier(.16,1,.3,1) 1 both}`;
   }).join("");
   const css = fontFaces(["display", "body"]) +
     `.bg{fill:${t.bg}}.name{font:800 ${Lo.name}px/1 ${FAMILY.display};fill:${t.ink};letter-spacing:-2.6px}` +

@@ -7,9 +7,11 @@
 </picture>
 </a>
 
-I build whole products, from the database to the screen, and I put the rules into the system itself, where no one has to remember them. I work from Lahore (UTC+5) with teams in any time zone, and I’m open to remote full-time roles and contract projects.
+I build whole products, from the database to the screen, mostly with TypeScript, React, Next.js, React Native and Postgres. I put the rules into the system itself, where no one has to remember them.
 
-Most of my work is for clients, so the code is private. Below is what I’ve built and why; the full case studies are on [zamankhan.dev](https://zamankhan.dev). To talk about a role or a project, [book a 15-minute call](https://cal.com/zaman-khan/intro).
+Most of my work is for clients, so the code is private. Below is what I’ve built and why; the full case studies are on [zamankhan.dev](https://zamankhan.dev).
+
+I work from Lahore (UTC+5) with teams in any time zone, and I’m open to remote full-time roles and contract projects. To talk about one, [book a 15-minute call](https://cal.com/zaman-khan/intro).
 
 ## Open source
 
