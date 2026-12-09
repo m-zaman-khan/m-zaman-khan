@@ -14,8 +14,9 @@ const cross = (x, y) => `<path class="xk" d="M${x} ${y - 7}l12 12M${x + 12} ${y 
 const pill = (x, y, w, h, label, on = false, size = "t") =>
   `<rect class="${on ? "pon" : "pill"}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}"/>` + T(`${size} ${on ? "pont" : "pillt"}`, x + w / 2, y + h / 2 + 9, label, "middle");
 const rule = (x1, x2, y) => `<line class="rule" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`;
-/** Status at the right edge of a row: words ending at x, with an optional tick after them. */
-const status = (x, y, words, cls, withTick) => withTick ? T(`t ${cls}`, x - 30, y, words, "end") + tick(x - 18, y - 8, `tk ${cls}-s`) : T(`t ${cls}`, x, y, words, "end");
+/** Status at the right edge of a row: words ending at x, with an optional tick after them. With a tick the words
+ * stay ink and only the tick carries the colour, so green never competes with the blue accent. */
+const status = (x, y, words, cls, withTick) => withTick ? T("t", x - 30, y, words, "end") + tick(x - 18, y - 8, `tk ${cls}-s`) : T(`t ${cls}`, x, y, words, "end");
 const textW = (s, size) => s.length * size * 0.5;
 /** A link cue in ink with an underline, so it never competes with GitHub's own blue links. */
 const cue = (x, y, s, size) => T("cue", x, y, s) + `<line class="cueline" x1="${x}" y1="${y + 7}" x2="${x + Math.round(textW(s, size) * 0.96)}" y2="${y + 7}"/>`;
@@ -97,7 +98,7 @@ function delivery(t, v) {
     G("l1", T("t", 292, 124, "Customer paid") + T("m", 592, 124, "£12.40", "end") + rule(292, 592, 148)) +
     G("l2", T("t", 292, 186, "Rider earns") + T("m", 592, 186, "£9.30", "end") + rule(292, 592, 210)) +
     G("l3", T("t", 292, 248, "Platform keeps") + T("m", 592, 248, "£3.10", "end") + rule(292, 592, 272)) +
-    G("tot", tick(292, 312) + T("t ok", 322, 320, "Adds up to the penny")) + G("sub", T("sm", 292, 356, "£12.40 in, £12.40 out"));
+    G("tot", tick(292, 312) + T("t", 322, 320, "Adds up to the penny")) + G("sub", T("sm", 292, 356, "£12.40 in, £12.40 out"));
   const css = scene(L) + presses("btn", L, [1.6]) + vis("pa", L, 0, 1.95, { from: "opacity:1", to: "opacity:1" }) + vis("pb", L, 2.0, null, { from: "opacity:0;transform:scale(.96)" }) +
     vis("l1", L, 2.6) + vis("l2", L, 3.2) + vis("l3", L, 3.8) + vis("tot", L, 4.7) + vis("sub", L, 5.0) +
     vis("d0", L, 0, 5.7, { from: "opacity:1", to: "opacity:1", out: "opacity:0;transform:translateY(-10px)" }) + vis("d1", L, 5.8, null, { from: "opacity:0;transform:translateY(10px)" });
@@ -112,9 +113,9 @@ function crm(t, v) {
   const rows = ["Gutters, 418 Linden Ave", "Roof leak, 27 Briar Ct", "Quote, 90 Westover Dr"];
   const body =
     `<rect class="phone" x="22" y="22" width="356" height="356" rx="30"/>` +
-    G("na", bars("") + cross(92, 74) + T("sm", 118, 78, "No signal")) + G("nb", bars("on") + T("t ok", 92, 78, "Back online")) + rule(42, 358, 100) +
+    G("na", bars("") + cross(92, 74) + T("sm", 118, 78, "No signal")) + G("nb", bars("on") + T("t", 92, 78, "Back online")) + rule(42, 358, 100) +
     rows.map((r, i) => G(`j${i}`, T("t", 44, 150 + i * 60, r) + rule(42, 358, 172 + i * 60)) + G(`k${i}`, tick(340, 142 + i * 60))).join("") +
-    [1, 2, 3].map(n => T(`sm c${n}`, 44, 346, `${n} saved on this phone`)).join("") + G("c4", tick(44, 338) + T("t ok", 72, 346, "All synced")) +
+    [1, 2, 3].map(n => T(`sm c${n}`, 44, 346, `${n} saved on this phone`)).join("") + G("c4", tick(44, 338) + T("t", 72, 346, "All synced")) +
     `<rect class="panel" x="404" y="120" width="212" height="160" rx="18"/><rect class="hl ohl" x="404" y="120" width="212" height="160" rx="18"/>` +
     T("sm", 428, 166, "Office") + T("t o0", 428, 218, "0 new jobs") + G("o3", T("h", 428, 220, "3 new jobs") + T("sm", 428, 254, "nothing lost"));
   const css = scene(L) +
@@ -131,11 +132,12 @@ function crm(t, v) {
 function ai(t, v) {
   const L = 19;
   const runs = [[0, "bad", 0.3, 1.25], [1, "bad", 1.3, 2.25], [2, "bad", 2.3, 3.25], [3, "bad", 3.3, 4.6], [0, "faint", 4.8, 7.3], [1, "faint", 7.4, null]];
-  // the three steps sit in one plain row, each label followed by its tick at a fixed gap
+  // the three steps sit in one plain row, each label followed by its tick at a fixed gap.
+  // ponytail: widths measured in the browser at 26px in the body font; re-measure if the font or labels change
   let sx = 32;
-  const steps = ["Research", "Write", "Second AI check"].map((l, i) => { const x = sx; sx += textW(l, 26) + 60; return G(`st${i}`, T("sm dim", x, 244, l) + tick(x + textW(l, 26) + 10, 236)); }).join("");
+  const steps = [["Research", 112], ["Write", 63], ["Second AI check", 199]].map(([l, w], i) => { const x = sx; sx += w + 64; return G(`st${i}`, T("sm dim", x, 244, l) + tick(x + w + 10, 236)); }).join("");
   const body =
-    G("lb", T("t bad", 32, 54, "Before")) + G("ln", T("t ok", 32, 54, "Now")) +
+    G("lb", T("t bad", 32, 54, "Before")) + G("ln", T("t", 32, 54, "Now")) +
     runs.map(([n, c], i) => T(`sm u${i}${c === "bad" ? " bad" : ""}`, 608, 54, `AI runs today: ${n}`, "end")).join("") +
     `<rect class="card" x="24" y="76" width="592" height="114" rx="16"/>` + T("t", 48, 118, "Case study: Hiring a backend team") +
     G("save", pill(48, 134, 104, 42, "Save")) + T("sm bad rw", 168, 164, "AI rewrote it") + T("sm sv", 168, 164, "saved") +

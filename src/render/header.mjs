@@ -36,12 +36,12 @@ function tiles(t, { X, TW, TY }) {
     .map(([a, b, c]) => `<path d="M${pt(a + 1.2)} A${R0} ${R0} 0 0 1 ${pt(b - 0.2)}" style="fill:none;stroke:${t[c]};stroke-width:8"/>`).join("");
   // each tile says what it is on its first line, so the final frame explains itself
   return box(0, y => T("ts", L, y + 44, "Delivery payouts") +
-      `<g class="bf0">${T("ts", L, y + 82, "£12.40 in, checking…")}</g><g class="af0">${tick(L, y + 74)}${T("tt ok", L + 30, y + 82, "Adds up to the penny")}</g>`) +
+      `<g class="bf0">${T("ts", L, y + 82, "£12.40 in, checking…")}</g><g class="af0">${tick(L, y + 74)}${T("tt", L + 30, y + 82, "Adds up to the penny")}</g>`) +
     box(1, y => T("ts", L, y + 44, "Offline CRM") +
       `<g class="bf1">${bars(y + 82, "")}${T("ts", L + 44, y + 82, "No signal, 3 saved")}</g>` +
-      `<g class="af1">${bars(y + 82, "on")}${T("tt ok", L + 44, y + 82, "Back online, 3 synced")}</g>`) +
+      `<g class="af1">${bars(y + 82, "on")}${T("tt", L + 44, y + 82, "Back online, 3 synced")}</g>`) +
     box(2, y => `<g transform="translate(0 ${y + 82})">${bands}<line class="ndl" x1="${CX - 28}" y1="0" x2="${CX}" y2="0"/><circle cx="${CX}" cy="0" r="4.5" style="fill:${t.ink}"/></g>` +
-      `<g class="bf2">${T("tn warn", L + 96, y + 80, "49")}${T("ts warn", L + 176, y + 82, "Poor")}</g><g class="af2">${T("tn ok", L + 96, y + 80, "86")}${T("tt ok", L + 176, y + 82, "Good")}</g>` +
+      `<g class="bf2">${T("tn warn", L + 96, y + 80, "49")}${T("ts warn", L + 176, y + 82, "Poor")}</g><g class="af2">${T("tn ok", L + 96, y + 80, "86")}${T("tt", L + 176, y + 82, "Good")}</g>` +
       T("ts", L + 176, y + 46, "SEO tool"));
 }
 
