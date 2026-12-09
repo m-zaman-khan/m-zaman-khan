@@ -28,13 +28,15 @@ jobs:
         run: node src/build.mjs --live --only activity,activity-m
         env:
           GITHUB_TOKEN: ${{ secrets.ACTIVITY_TOKEN || secrets.GITHUB_TOKEN }}
-          WORK_LOGIN: ${{ vars.WORK_LOGIN }}
+          # a secret, not a variable: logs of a public repo are public, and GitHub prints a step's variables
+          # in plain text but masks secrets as *** everywhere, error messages included
+          WORK_LOGIN: ${{ secrets.WORK_LOGIN }}
       - name: Commit when the picture or its sentence changed
         run: |
           if git diff --quiet -- assets README.md; then echo "No change today"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets README.md
-          git commit -m "Redraw the year of work"
+          git commit -m "Redraw the year on GitHub"
           git pull --rebase --quiet
           git push
