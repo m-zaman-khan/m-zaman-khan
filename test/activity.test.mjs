@@ -78,12 +78,13 @@ test("weekly columns split into work and personal, adding up to the weekly total
 test("the daily sentence says how much is on the work account, in plain words", async () => {
   const { yearSentence } = await import("../src/activity.mjs");
   const most = yearSentence(combine(range("2026-05-01", 10, 1), range("2026-05-01", 10, 3)));
-  assert.equal(most, "Most of this year’s GitHub activity is on my work account. Active on 10 days, longest run 10 days, busiest in May.");
+  assert.equal(most, "Most of this year’s GitHub activity is on my work account, and May was the busiest month.");
   const half = yearSentence(combine(range("2026-05-01", 10, 4), range("2026-05-01", 10, 5)));
-  assert.match(half, /^More than half of this year’s GitHub activity is on my work account./);
+  assert.match(half, /^More than half of this year’s GitHub activity is on my work account,/);
   const some = yearSentence(combine(range("2026-05-01", 10, 3), range("2026-05-01", 10, 1)));
-  assert.match(some, /^25% of this year’s GitHub activity is on my work account./);
+  assert.match(some, /^25% of this year’s GitHub activity is on my work account,/);
   const real = yearSentence(combine(fx.personal, fx.work));
-  assert.match(real, /Active on 224 days, longest run 19 days, busiest in November.$/);
+  assert.match(real, /on my work account, and November was the busiest month\.$/);
+  assert.doesNotMatch(real, /\d+ days/);
   assert.doesNotMatch(real, /[–—]/);
 });

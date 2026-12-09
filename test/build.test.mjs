@@ -75,5 +75,5 @@ test("building the year rewrites the sentence between the README markers, and no
   writeFileSync(readme, "top\n<!--YEAR:START-->\nold\n<!--YEAR:END-->\nbottom\n");
   await build({ live: false, outDir, readme, only: ["activity"] });
   const text = readFileSync(readme, "utf8");
-  assert.match(text, /^top\n<!--YEAR:START-->\n.+longest run 19 days.+\n<!--YEAR:END-->\nbottom\n$/s);
+  assert.match(text, /^top\n<!--YEAR:START-->\n.+November was the busiest month\. Updated 8 December 2026\.\n<!--YEAR:END-->\nbottom\n$/s);
 });

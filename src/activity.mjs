@@ -68,8 +68,7 @@ export function yearSentence(days) {
   const share = s.total ? work / s.total : 0;
   const lead = share >= 0.6 ? "Most" : share > 0.5 ? "More than half" : `${Math.round(share * 100)}%`;
   const month = s.busiestMonth.month ? MONTHS[+s.busiestMonth.month.slice(5, 7) - 1] : "";
-  return `${lead} of this year’s GitHub activity is on my work account. Active on ${s.activeDays} days, longest run ${s.longestStreak} days` +
-    (month ? `, busiest in ${month}.` : ".");
+  return `${lead} of this year’s GitHub activity is on my work account` + (month ? `, and ${month} was the busiest month.` : ".");
 }
 
 /** Column heights: square-root scale, capped at the 95th percentile so one huge week cannot flatten the rest. */

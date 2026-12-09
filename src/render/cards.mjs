@@ -57,8 +57,8 @@ function seo(t, v) {
   const chip = (cls, label, tint, ink) => G(cls, `<rect class="${tint}" x="${CX - 50}" y="252" width="100" height="36" rx="18"/>` + T(`sm ${ink}`, CX, 279, label, "middle"));
   const rot = s => `transform:rotate(${(s * 1.8).toFixed(1)}deg)`;
   const body =
-    `<rect class="panel" x="24" y="20" width="592" height="60" rx="14"/>` + T("m typed", 46, 59, "> /seo-audit") +
-    T("sm s1", 594, 58, "Crawling…", "end") + T("sm s2", 594, 58, "Sample site, 1,240 pages", "end") +
+    T("m typed", 32, 59, "> /seo-audit") + rule(32, 608, 84) +
+    T("sm s1", 608, 58, "Crawling…", "end") + T("sm s2", 608, 58, "Sample site, 1,240 pages", "end") +
     // the score rides the arc as a knob, as in the real report, so nothing crosses the number
     bands + `<g class="needle"><line x1="${CX - R}" y1="${CY}" x2="${CX}" y2="${CY}" style="stroke:none"/><circle class="knob" cx="${CX - R}" cy="${CY}" r="11"/></g>` +
     T("big warn n49", CX, 226, "49", "middle") + T("big warn n59", CX, 226, "59", "middle") + T("big ok n86", CX, 226, "86", "middle") +
@@ -71,7 +71,7 @@ function seo(t, v) {
     G("a2", T("t bad", 608, 388, "blocker", "end")) + G("b2", T("t blue", 608, 388, "asks first", "end")) + G("c2", status(608, 388, "fixed", "ok", true));
   const s = SPRING_S;
   const css = scene(L) +
-    track("typed", L, [[0, "clip-path:inset(0 100% 0 0)"], [0.5, "clip-path:inset(0 100% 0 0)", "steps(12,end)"], [1.4, "clip-path:inset(0 0 0 0)"]], "clip-path:inset(0 0 0 0)") +
+    vis("typed", L, 0.5, null, { from: "opacity:0;transform:translateX(-10px)" }) +
     vis("s1", L, 1.5, 2.6, { from: "opacity:0", to: "opacity:1" }) + vis("s2", L, 2.8, null, { from: "opacity:0", to: "opacity:1" }) +
     `.needle{transform-origin:100% 50%}` +
     track("needle", L, [[0, rot(0)], [2.2, rot(0), EASE.spring], [2.2 + s, rot(49)], [4.8, rot(49), EASE.spring], [4.8 + s, rot(59)], [7.4, rot(59), EASE.spring], [7.4 + s, rot(86)]], rot(86)) +
@@ -94,7 +94,7 @@ function delivery(t, v) {
     T("sm", 60, 94, "Your day") + T("m d0", 60, 132, "£46.50") + T("m d1", 60, 132, "£55.80") + rule(56, 236, 156) +
     T("sm", 60, 200, "Order 1042") + T("t", 60, 236, "18 Rye Lane") +
     G("btn", G("pa", pill(48, 292, 196, 52, "Mark delivered", true, "t")) + G("pb", `<rect class="inkpill" x="48" y="292" width="196" height="52" rx="26"/>` + T("t pont", 124, 327, "Delivered", "middle") + tick(190, 318, "tk pont-s"))) +
-    `<rect class="panel" x="268" y="24" width="348" height="352" rx="18"/>` + T("sm", 292, 70, "Example order") +
+    T("sm", 292, 70, "Example order") +
     G("l1", T("t", 292, 124, "Customer paid") + T("m", 592, 124, "£12.40", "end") + rule(292, 592, 148)) +
     G("l2", T("t", 292, 186, "Rider earns") + T("m", 592, 186, "£9.30", "end") + rule(292, 592, 210)) +
     G("l3", T("t", 292, 248, "Platform keeps") + T("m", 592, 248, "£3.10", "end") + rule(292, 592, 272)) +
@@ -139,9 +139,9 @@ function ai(t, v) {
   const body =
     G("lb", T("t bad", 32, 54, "Before")) + G("ln", T("t", 32, 54, "Now")) +
     runs.map(([n, c], i) => T(`sm u${i}${c === "bad" ? " bad" : ""}`, 608, 54, `AI runs today: ${n}`, "end")).join("") +
-    `<rect class="card" x="24" y="76" width="592" height="114" rx="16"/>` + T("t", 48, 118, "Case study: Hiring a backend team") +
-    G("save", pill(48, 134, 104, 42, "Save")) + T("sm bad rw", 168, 164, "AI rewrote it") + T("sm sv", 168, 164, "saved") +
-    G("gen", G("gp", pill(332, 134, 264, 42, "Write draft with AI", true))) +
+    rule(24, 616, 78) + T("t", 32, 122, "Case study: Hiring a backend team") +
+    G("save", pill(32, 138, 104, 42, "Save")) + T("sm bad rw", 152, 168, "AI rewrote it") + T("sm sv", 152, 168, "saved") +
+    G("gen", G("gp", pill(352, 138, 264, 42, "Write draft with AI", true))) +
     rule(24, 616, 206) + steps +
     G("dr", `<rect class="card" x="24" y="270" width="592" height="112" rx="16"/><rect class="hl" x="24" y="270" width="592" height="112" rx="16"/>` +
       T("h", 48, 306, "Draft ready") + T("sm", 48, 338, "Waits for an editor") + T("sm", 48, 370, "About 8 cents a draft, in testing") +

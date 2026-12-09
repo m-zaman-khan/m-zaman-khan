@@ -24,9 +24,11 @@ Most of my work is for clients, so the code is private. Below is what I’ve bui
 
 AI coding agents build a lot of websites now, and most of them don’t check SEO unless asked. One stray noindex or bad redirect can quietly drop a site from Google.
 
-So I built [SEO Supervisor](https://github.com/m-zaman-khan/seo-supervisor), which puts an SEO checker inside the agent. It crawls a site the way Google and Bing do, checks it against 179 rules taken from their own documentation, and writes one report an owner can follow, with the evidence for every problem.
+So I built [SEO Supervisor](https://github.com/m-zaman-khan/seo-supervisor), which puts an SEO checker inside the agent. It crawls a site the way Google and Bing do and checks it against 179 rules taken from their own documentation.
 
-Then it fixes what’s safe in code and asks before anything risky. On real sites it has caught a staging copy that Google could still index, and a publish switch that didn’t actually hide pages.
+It writes one report an owner can follow, with the evidence for every problem. Then it fixes what’s safe in code and asks before anything risky.
+
+On real sites it has caught a staging copy that Google could still index, and a publish switch that didn’t actually hide pages.
 
 ```
 npx seo-supervisor
@@ -74,7 +76,9 @@ When template pages got too heavy for phones, I made each page load only its own
 </a>
 
 **Content pipelines for Softaims’ developer-hiring platform.** Next.js, Strapi, OpenAI Batch API.<br>
-AI rewrote a case study every time an editor saved, and editors save constantly. I moved generation behind a button, ran the writing and an independent AI review as batch jobs at half the price, and made every draft wait for an editor. The same design now drafts blog posts for about 8 cents each in testing.
+AI rewrote a case study every time an editor saved, and editors save constantly. I moved generation behind a button, ran the writing and an independent AI review as batch jobs at half the price, and made every draft wait for an editor.
+
+The same design now drafts blog posts for about 8 cents each in testing.
 
 <a href="https://zamankhan.dev/projects/academia-connect">
 <picture>
@@ -86,7 +90,9 @@ AI rewrote a case study every time an editor saved, and editors save constantly.
 </a>
 
 **A school platform for 73 schools and 50,000+ students.** React, React Native, Supabase.<br>
-I led the team of three and took the requirements straight from the welfare fund’s director. Head office needed to know which schools had sent their monthly reports, so each school sends all eight together, built from its live records, and head office sees one list of who has reported and who hasn’t. It won 1st place as our final-year project.
+I led the team of three and took the requirements straight from the welfare fund’s director. It won 1st place as our final-year project.
+
+Head office needed to know which schools had sent their monthly reports, so each school sends all eight together, built from its live records, and head office sees one list of who has reported and who hasn’t.
 
 <a href="https://zamankhan.dev/projects/local-business-seo-sites">
 <picture>
@@ -98,7 +104,9 @@ I led the team of three and took the requirements straight from the welfare fund
 </a>
 
 **A local SEO site for a towing company.** Next.js, Sanity.<br>
-The company needed a page for every service in every town it covers. I didn’t want Google meeting thousands of small-town pages at once, so I built a 25-week release: the strongest pages go first, small towns follow only while Google keeps indexing, and the client’s team moves each week forward by changing one number. It’s live, and it brings the business a steady flow of inbound calls.
+The company needed a page for every service in every town it covers: 21 services across 134 towns, 2,814 pages. I didn’t want Google meeting all of them at once, so I built a 25-week release.
+
+The strongest pages go first, small towns follow only while Google keeps indexing, and the client’s team moves each week forward by changing one number. It’s live on the client’s domain, and it brings the business a steady flow of inbound calls.
 
 ## A year on GitHub
 
@@ -112,7 +120,7 @@ The company needed a page for every service in every town it covers. I didn’t 
 </a>
 
 <!--YEAR:START-->
-More than half of this year’s GitHub activity is on my work account. Active on 224 days, longest run 19 days, busiest in November. Updated 8 December 2026.
+More than half of this year’s GitHub activity is on my work account, and November was the busiest month. Updated 8 December 2026.
 <!--YEAR:END-->
 
 ## Stack
