@@ -122,7 +122,7 @@ The strongest pages go first, small towns follow only while Google keeps indexin
 </a>
 
 <!--YEAR:START-->
-50% of this year’s GitHub activity is on my work account, and November was the busiest month. Updated 25 December 2026.
+50% of this year’s GitHub activity is on my work account, and November was the busiest month. Updated 26 December 2026.
 <!--YEAR:END-->
 
 ## Stack
